@@ -1,0 +1,4 @@
+comparison,rows_compared,agree,disagree,cannot_compare
+department hospital_name vs other rows with same hospital_id,33,33,0,0
+encounter specialty vs provider specialty,138448,137051,1397,0
+encounter department vs provider current department,138448,77457,3649,57342

@@ -1,0 +1,6 @@
+check_name,rows_failing
+status paid but nothing paid,9056
+paid more than charged,577
+charge zero or negative,141
+charge missing,0
+paid amount negative,0

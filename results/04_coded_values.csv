@@ -1,0 +1,55 @@
+column_name,value_shown,value_length,row_count
+billing.payer_type,[corporate],9,22341
+billing.payer_type,[NHIS],4,67940
+billing.payer_type,[private_insurance],17,23410
+billing.payer_type,[self_pay],8,22921
+billing.payment_status,[outstanding],11,27444
+billing.payment_status,[paid],4,54113
+billing.payment_status,[partially_paid],14,27947
+billing.payment_status,[written_off],11,27108
+encounters.admission_source,[ambulance],9,16131
+encounters.admission_source,[clinic],6,7523
+encounters.admission_source,[referral],8,42952
+encounters.admission_source,[transfer],8,11189
+encounters.admission_source,[walk_in],7,60893
+encounters.discharge_disposition,[against_advice],14,5264
+encounters.discharge_disposition,[expired],7,2690
+encounters.discharge_disposition,[home],4,108051
+encounters.discharge_disposition,[home_health],11,9516
+encounters.discharge_disposition,[planned_readmission],19,4961
+encounters.discharge_disposition,[transferred],11,8206
+encounters.visit_type,[emergency],9,28542
+encounters.visit_type,[inpatient],9,29470
+encounters.visit_type,[outpatient],10,80676
+patients.region,[Ashanti],7,4116
+patients.region,[Bono],4,4142
+patients.region,[Central],7,3976
+patients.region,[Eastern],7,4097
+patients.region,[Greater Accra],13,4030
+patients.region,[Northern],8,4088
+patients.region,[Upper East],10,4038
+patients.region,[Upper West],10,3946
+patients.region,[Volta],5,4053
+patients.region,[Western],7,4034
+patients.sex,[1],1,3375
+patients.sex,[2],1,3337
+patients.sex,[F],1,6713
+patients.sex,[f],1,3511
+patients.sex,[Female],6,3431
+patients.sex,[M],1,6557
+patients.sex,[m],1,3467
+patients.sex,[Male],4,3354
+patients.sex,[U],1,3403
+patients.sex,[<NULL>],,3372
+specialties.specialty_name,[Cardiology],10,1
+specialties.specialty_name,[Emergency Medicine],18,1
+specialties.specialty_name,[General Medicine],16,1
+specialties.specialty_name,[General Surgery],15,1
+specialties.specialty_name,[Nephrology],10,1
+specialties.specialty_name,[Neurology],9,1
+specialties.specialty_name,[Obstetrics and Gynaecology],26,1
+specialties.specialty_name,[Oncology],8,1
+specialties.specialty_name,[Orthopaedics],12,1
+specialties.specialty_name,[Paediatrics],11,1
+specialties.specialty_name,[Psychiatry],10,1
+specialties.specialty_name,[Pulmonology],11,1

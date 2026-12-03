@@ -1,0 +1,4 @@
+visit_type,encounters,not_closed,same_day,overnight,min_days,median_days,max_days
+outpatient,80676,0,80574,0,-4,0,0
+inpatient,29470,450,5150,23829,-4,2,25
+emergency,28542,115,5262,23128,-4,2,25

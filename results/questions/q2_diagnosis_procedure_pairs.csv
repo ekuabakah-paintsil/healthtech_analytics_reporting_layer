@@ -1,0 +1,26 @@
+icd10,icd10_description,cpt_code,cpt_description,encounters_with_both
+C50911,Malignant neoplasm of unspecified site of right female breast,96413,"Chemotherapy administration, intravenous infusion",1619
+N390,"Urinary tract infection, site not specified",99213,"Office/outpatient visit, established patient, low complexity",897
+I10,Essential (primary) hypertension,99213,"Office/outpatient visit, established patient, low complexity",863
+I509,"Heart failure, unspecified",27130,Total hip arthroplasty,843
+J449,"Chronic obstructive pulmonary disease, unspecified",99213,"Office/outpatient visit, established patient, low complexity",840
+B509,"Plasmodium falciparum malaria, unspecified",59400,Routine obstetric care including antepartum care and vaginal delivery,839
+E785,"Hyperlipidaemia, unspecified",99213,"Office/outpatient visit, established patient, low complexity",839
+O80,Encounter for full-term uncomplicated delivery,90837,"Psychotherapy, 60 minutes",838
+I10,Essential (primary) hypertension,90471,Immunisation administration,835
+Z3800,"Single liveborn infant, delivered vaginally",36415,Collection of venous blood by venipuncture,831
+N183,"Chronic kidney disease, stage 3",27130,Total hip arthroplasty,828
+Z3800,"Single liveborn infant, delivered vaginally",85025,Complete blood count with differential,827
+K3580,Unspecified acute appendicitis,71046,"Radiologic examination, chest, 2 views",827
+R079,"Chest pain, unspecified",71046,"Radiologic examination, chest, 2 views",825
+C50911,Malignant neoplasm of unspecified site of right female breast,90837,"Psychotherapy, 60 minutes",824
+J189,"Pneumonia, unspecified organism",36415,Collection of venous blood by venipuncture,824
+I509,"Heart failure, unspecified",90837,"Psychotherapy, 60 minutes",824
+N183,"Chronic kidney disease, stage 3",85025,Complete blood count with differential,823
+E119,Type 2 diabetes mellitus without complications,50590,"Lithotripsy, extracorporeal shock wave",823
+J189,"Pneumonia, unspecified organism",90837,"Psychotherapy, 60 minutes",821
+R079,"Chest pain, unspecified",50590,"Lithotripsy, extracorporeal shock wave",820
+N183,"Chronic kidney disease, stage 3",90471,Immunisation administration,819
+A09,Infectious gastroenteritis and colitis,96413,"Chemotherapy administration, intravenous infusion",818
+N183,"Chronic kidney disease, stage 3",59400,Routine obstetric care including antepartum care and vaginal delivery,818
+R079,"Chest pain, unspecified",59400,Routine obstetric care including antepartum care and vaginal delivery,818

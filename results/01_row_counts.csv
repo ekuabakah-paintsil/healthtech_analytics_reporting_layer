@@ -1,0 +1,9 @@
+table_name,row_count
+diagnoses,255612
+encounters,138688
+billing,136612
+procedures,126377
+patients,40520
+providers,318
+departments,33
+specialties,12

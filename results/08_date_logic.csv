@@ -1,0 +1,9 @@
+check_name,rows_failing
+encounter never closed (no discharge date),565
+diagnosis dated outside its encounter,314
+discharge before admission,180
+procedure dated outside its encounter,159
+admitted before patient was born,139
+admitted before provider was hired,0
+admitted before patient was registered,0
+bill dated before its encounter,0

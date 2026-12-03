@@ -1,0 +1,11 @@
+relationship,orphan_rows
+billing.encounter_id -> encounters,311
+encounters.provider_id -> providers,240
+encounters.patient_id -> patients,95
+procedures.provider_id -> providers,0
+providers.specialty_id -> specialties,0
+encounters.department_id -> departments,0
+encounters.specialty_id -> specialties,0
+providers.department_id -> departments,0
+procedures.encounter_id -> encounters,0
+diagnoses.encounter_id -> encounters,0

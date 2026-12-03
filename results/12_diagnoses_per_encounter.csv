@@ -1,0 +1,4 @@
+primary_diagnosis_status,encounters,pct
+exactly one primary,134367,96.88
+no diagnoses at all,2806,2.02
+more than one primary,1515,1.09

@@ -1,0 +1,4 @@
+code_format,row_count,example_code
+A00.0 (with dot),202341,B50.9
+"A00 (category, no dot)",38157,A09
+A000 (dot missing),15114,B509

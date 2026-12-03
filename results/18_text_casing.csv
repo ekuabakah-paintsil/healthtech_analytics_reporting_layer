@@ -1,0 +1,7 @@
+column_name,total_rows,all_caps,all_lower,title_case,extra_spaces,distinct_as_written,distinct_ignoring_case
+departments.department_name,33,0,0,30,0,12,12
+departments.hospital_name,33,0,0,33,0,3,3
+patients.city,40520,0,0,40520,0,7,7
+patients.first_name,40520,238,0,40282,0,56,28
+patients.last_name,40520,0,0,40520,277,50,25
+providers.full_name,318,0,0,318,0,259,259

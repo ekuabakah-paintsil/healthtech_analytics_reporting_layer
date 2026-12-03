@@ -1,0 +1,6 @@
+check_name,duplicate_groups,extra_rows
+providers: same NPI,0,0
+patients: same name and date of birth,462,463
+"procedures: same encounter, code and date",0,0
+"billing: same encounter, amount and date",420,420
+"diagnoses: same encounter, code and date",2100,2100

@@ -1,0 +1,8 @@
+city,correct_region,patients,region_matches,region_differs,differs_pct,regions_recorded
+Cape Coast,Central,5642,530,5112,90.6,10
+Kumasi,Ashanti,5862,571,5291,90.3,10
+Ho,Volta,5804,569,5235,90.2,10
+Tema,Greater Accra,5737,569,5168,90.1,10
+Takoradi,Western,5803,598,5205,89.7,10
+Accra,Greater Accra,5801,607,5194,89.5,10
+Tamale,Northern,5871,624,5247,89.4,10

@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Scaled data produced by scale_up.py (too large for git; regenerate instead)
+data/scaled/
+load_scaled.sql
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

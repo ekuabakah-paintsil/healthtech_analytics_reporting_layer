@@ -1,0 +1,38 @@
+
+# HealthTech Analytics - DE04 reporting-layer lab
+# One PostgreSQL 16.15 server on deliberately small hardware:
+# 1 CPU, 1 GB memory, shared_buffers=128MB, default settings otherwise.
+# Do not raise these limits to make a query pass. Any change is defended in an ADR.
+
+services:
+  db:
+    image: postgres:16.15
+    container_name: healthtech-db
+    environment:
+      POSTGRES_USER: healthtech
+      POSTGRES_DB: healthtech
+      # Read from .env (never commit .env). Compose refuses to start if it is missing.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    command: ["postgres", "-c", "shared_buffers=128MB"]
+    cpus: "1.0"
+    mem_limit: 1g
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Database files persist between restarts
+      - pgdata:/var/lib/postgresql/data
+      # Project folder, read-only, so psql -f schema.sql and \copy data/... work inside the container
+      - ./:/work:ro
+      # Writable folder for profiling and measurement results (CSV files)
+      - ./results:/work/results
+      # Writable folder for schema-diagnosis results (CSV files)
+      - ./schema_diagnosis_results:/work/schema_diagnosis_results
+    working_dir: /work
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthtech -d healthtech"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:

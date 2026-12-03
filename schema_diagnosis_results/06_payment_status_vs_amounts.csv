@@ -1,0 +1,5 @@
+payment_status,bills,nothing_paid,part_paid,fully_paid,overpaid,amount_missing
+paid,54113,9056,27209,17759,98,0
+partially_paid,27947,4573,14069,8910,398,0
+outstanding,27444,4861,13546,9004,36,0
+written_off,27108,4542,13599,8923,45,0

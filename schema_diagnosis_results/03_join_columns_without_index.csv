@@ -1,0 +1,11 @@
+join_column,points_to,has_index,has_foreign_key,rows_scanned_without_index
+diagnoses.encounter_id,encounters,f,f,255612
+encounters.provider_id,providers,f,f,138688
+encounters.department_id,departments,f,f,138688
+encounters.specialty_id,specialties,f,f,138688
+encounters.patient_id,patients,f,f,138688
+billing.encounter_id,encounters,f,f,136612
+procedures.encounter_id,encounters,f,f,126377
+procedures.provider_id,providers,f,f,126377
+providers.department_id,departments,f,f,318
+providers.specialty_id,specialties,f,f,318

@@ -1,0 +1,9 @@
+dependency,x_values,x_values_with_several_y
+encounters: provider_id -> specialty_id,536,333
+encounters: provider_id -> department_id,536,37
+diagnoses: tidied icd10_code -> icd10_code as written,20,17
+patients: city -> region,7,7
+specialties: specialty_name -> specialty_id,12,0
+departments: hospital_id -> hospital_name,3,0
+procedures: cpt_code -> cpt_description,15,0
+diagnoses: icd10_code -> icd10_description,37,0

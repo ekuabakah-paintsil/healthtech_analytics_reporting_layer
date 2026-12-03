@@ -1,0 +1,51 @@
+table_name,position,column_name,data_type,nulls_allowed,constraints,indexed
+billing,1,billing_id,integer,NO,PRIMARY KEY,t
+billing,2,encounter_id,integer,YES,none,f
+billing,3,charge_amount,"numeric(12,2)",YES,none,f
+billing,4,payer_type,text,YES,none,f
+billing,5,billed_at,date,YES,none,f
+billing,6,paid_amount,"numeric(12,2)",YES,none,f
+billing,7,payment_status,text,YES,none,f
+departments,1,department_id,integer,NO,PRIMARY KEY,t
+departments,2,department_name,text,YES,none,f
+departments,3,hospital_id,integer,YES,none,f
+departments,4,hospital_name,text,YES,none,f
+diagnoses,1,diagnosis_id,integer,NO,PRIMARY KEY,t
+diagnoses,2,encounter_id,integer,YES,none,f
+diagnoses,3,icd10_code,text,YES,none,f
+diagnoses,4,icd10_description,text,YES,none,f
+diagnoses,5,is_primary,boolean,YES,none,f
+diagnoses,6,diagnosed_at,date,YES,none,f
+encounters,1,encounter_id,integer,NO,PRIMARY KEY,t
+encounters,2,patient_id,integer,YES,none,f
+encounters,3,provider_id,integer,YES,none,f
+encounters,4,department_id,integer,YES,none,f
+encounters,5,visit_type,text,YES,none,f
+encounters,6,admission_date,date,YES,none,f
+encounters,7,discharge_date,date,YES,none,f
+encounters,8,admission_source,text,YES,none,f
+encounters,9,discharge_disposition,text,YES,none,f
+encounters,10,specialty_id,integer,YES,none,f
+patients,1,patient_id,integer,NO,PRIMARY KEY,t
+patients,2,first_name,text,YES,none,f
+patients,3,last_name,text,YES,none,f
+patients,4,date_of_birth,date,YES,none,f
+patients,5,sex,text,YES,none,f
+patients,6,city,text,YES,none,f
+patients,7,region,text,YES,none,f
+patients,8,registered_at,date,YES,none,f
+procedures,1,procedure_id,integer,NO,PRIMARY KEY,t
+procedures,2,encounter_id,integer,YES,none,f
+procedures,3,cpt_code,text,YES,none,f
+procedures,4,cpt_description,text,YES,none,f
+procedures,5,performed_at,date,YES,none,f
+procedures,6,provider_id,integer,YES,none,f
+providers,1,provider_id,integer,NO,PRIMARY KEY,t
+providers,2,full_name,text,YES,none,f
+providers,3,specialty_id,integer,YES,none,f
+providers,4,department_id,integer,YES,none,f
+providers,5,npi,text,YES,none,f
+providers,6,active,boolean,YES,none,f
+providers,7,hired_at,date,YES,none,f
+specialties,1,specialty_id,integer,NO,PRIMARY KEY,t
+specialties,2,specialty_name,text,YES,none,f

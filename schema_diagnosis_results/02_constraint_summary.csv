@@ -1,0 +1,9 @@
+table_name,columns,nullable_columns,primary_keys,foreign_keys,unique_constraints,check_constraints,indexes,estimated_rows,size_on_disk
+diagnoses,6,5,1,0,0,0,1,255612,30 MB
+encounters,10,9,1,0,0,0,1,138688,16 MB
+procedures,6,5,1,0,0,0,1,126377,16 MB
+billing,7,6,1,0,0,0,1,136612,14 MB
+patients,8,7,1,0,0,0,1,40520,4144 kB
+providers,7,6,1,0,0,0,1,318,72 kB
+specialties,2,1,1,0,0,0,1,12,32 kB
+departments,4,3,1,0,0,0,1,33,32 kB

@@ -1,0 +1,14 @@
+specialty,index_stays,readmissions,readmission_rate_pct
+General Surgery,1331,159,11.95
+Orthopaedics,1879,219,11.66
+Cardiology,1564,179,11.45
+Emergency Medicine,1987,222,11.17
+General Medicine,2856,313,10.96
+Nephrology,2088,227,10.87
+Neurology,1551,160,10.32
+Pulmonology,2062,210,10.18
+Psychiatry,1918,195,10.17
+Obstetrics and Gynaecology,1665,166,9.97
+Paediatrics,2294,227,9.90
+Oncology,3375,271,8.03
+ALL SPECIALTIES,24570,2548,10.37

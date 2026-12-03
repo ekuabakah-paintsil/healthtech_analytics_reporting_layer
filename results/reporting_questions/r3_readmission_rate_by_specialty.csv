@@ -1,0 +1,14 @@
+specialty,discharges,readmissions,readmission_rate_pct
+Oncology,15460,4246,27.46
+General Surgery,7481,1892,25.29
+Cardiology,9059,2249,24.83
+General Medicine,16230,4008,24.70
+Pulmonology,11943,2940,24.62
+Paediatrics,13227,3242,24.51
+Psychiatry,11193,2719,24.29
+Obstetrics and Gynaecology,9731,2345,24.10
+Emergency Medicine,12020,2892,24.06
+Orthopaedics,10606,2547,24.01
+Neurology,9100,2176,23.91
+Nephrology,12073,2886,23.90
+ALL SPECIALTIES,138123,34142,24.72

@@ -1,0 +1,45 @@
+                                                                                             QUERY PLAN                                                                                              
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2312242573.51..2312242573.57 rows=25 width=125) (actual time=12188.757..12188.763 rows=25 loops=1)
+   Buffers: shared hit=4527541 read=64449 written=69
+   ->  Sort  (cost=2312242573.51..2316242573.51 rows=1600000000 width=125) (actual time=11775.761..11775.764 rows=25 loops=1)
+         Sort Key: (count(*)) DESC, (upper(replace(TRIM(BOTH FROM diagnoses.icd10_code), '.'::text, ''::text))), procedures.cpt_code
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=4527541 read=64449 written=69
+         ->  HashAggregate  (cost=1873454397.27..2267091723.99 rows=1600000000 width=125) (actual time=11775.466..11775.612 rows=300 loops=1)
+               Group Key: (upper(replace(TRIM(BOTH FROM diagnoses.icd10_code), '.'::text, ''::text))), diagnoses.icd10_description, procedures.cpt_code, procedures.cpt_description
+               Planned Partitions: 256  Batches: 1  Memory Usage: 849kB
+               Buffers: shared hit=4527535 read=64449 written=69
+               ->  Merge Join  (cost=1.05..80935886.45 rows=5370841980 width=117) (actual time=0.979..10180.832 rows=2821512 loops=1)
+                     Merge Cond: (procedures.encounter_id = diagnoses.encounter_id)
+                     Buffers: shared hit=4527535 read=64449 written=69
+                     ->  Unique  (cost=0.50..111799.29 rows=832083 width=50) (actual time=0.485..2310.759 rows=1516524 loops=1)
+                           Buffers: shared hit=1496827 read=22232 written=22
+                           ->  Incremental Sort  (cost=0.50..100425.36 rows=1516524 width=50) (actual time=0.484..2027.759 rows=1516524 loops=1)
+                                 Sort Key: procedures.encounter_id, procedures.cpt_code, procedures.cpt_description
+                                 Presorted Key: procedures.encounter_id
+                                 Full-sort Groups: 46800  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+                                 Buffers: shared hit=1496827 read=22232 written=22
+                                 ->  Index Scan using procedures_encounter_id_idx on procedures  (cost=0.43..56137.21 rows=1516524 width=50) (actual time=0.092..1476.240 rows=1516524 loops=1)
+                                       Buffers: shared hit=1496827 read=22232 written=22
+                     ->  Materialize  (cost=0.55..254283.77 rows=1290939 width=75) (actual time=0.466..6985.442 rows=3977508 loops=1)
+                           Buffers: shared hit=3030708 read=42217 written=47
+                           ->  Unique  (cost=0.55..238147.03 rows=1290939 width=75) (actual time=0.463..6507.789 rows=3042144 loops=1)
+                                 Buffers: shared hit=3030708 read=42217 written=47
+                                 ->  Incremental Sort  (cost=0.55..215141.95 rows=3067344 width=75) (actual time=0.462..5930.173 rows=3067344 loops=1)
+                                       Sort Key: diagnoses.encounter_id, (upper(replace(TRIM(BOTH FROM diagnoses.icd10_code), '.'::text, ''::text))), diagnoses.icd10_description
+                                       Presorted Key: diagnoses.encounter_id
+                                       Full-sort Groups: 93913  Sort Method: quicksort  Average Memory: 27kB  Peak Memory: 27kB
+                                       Buffers: shared hit=3030708 read=42217 written=47
+                                       ->  Index Scan using diagnoses_encounter_id_idx on diagnoses  (cost=0.43..131832.42 rows=3067344 width=75) (actual time=0.132..4700.918 rows=3067344 loops=1)
+                                             Buffers: shared hit=3030708 read=42217 written=47
+ Planning:
+   Buffers: shared hit=116 read=29
+ Planning Time: 0.825 ms
+ JIT:
+   Functions: 18
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 1.337 ms, Inlining 114.921 ms, Optimization 147.638 ms, Emission 150.497 ms, Total 414.393 ms
+ Execution Time: 12212.133 ms
+(41 rows)
+

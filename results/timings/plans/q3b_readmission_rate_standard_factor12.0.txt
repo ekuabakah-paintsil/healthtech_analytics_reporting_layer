@@ -1,0 +1,74 @@
+                                                                                                       QUERY PLAN                                                                                                        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=123471.01..123471.04 rows=13 width=95) (actual time=8239.067..8239.619 rows=13 loops=1)
+   Sort Key: ((s.specialty_name IS NULL)), (round(((100.0 * (count(st_1.encounter_id))::numeric) / (count(*))::numeric), 2)) DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=4332 read=50445, temp read=5577 written=5577
+   CTE stays
+     ->  Gather  (cost=28924.22..67129.92 rows=34805 width=22) (actual time=1523.032..2539.756 rows=294840 loops=1)
+           Workers Planned: 2
+           Params Evaluated: $1
+           Workers Launched: 2
+           Buffers: shared hit=2786 read=33726
+           InitPlan 1 (returns $1)
+             ->  Finalize Aggregate  (cost=27924.22..27924.22 rows=1 width=4) (actual time=1512.046..1512.220 rows=1 loops=1)
+                   Buffers: shared hit=1345 read=16911
+                   ->  Gather  (cost=27924.00..27924.21 rows=2 width=4) (actual time=1511.750..1512.186 rows=3 loops=1)
+                         Workers Planned: 2
+                         Workers Launched: 2
+                         Buffers: shared hit=1345 read=16911
+                         ->  Partial Aggregate  (cost=26924.00..26924.01 rows=1 width=4) (actual time=1405.906..1405.907 rows=1 loops=3)
+                               Buffers: shared hit=1345 read=16911
+                               ->  Parallel Seq Scan on encounters  (cost=0.00..25190.40 rows=693440 width=4) (actual time=0.076..508.615 rows=554752 loops=3)
+                                     Buffers: shared hit=1345 read=16911
+           ->  Parallel Seq Scan on encounters encounters_1  (cost=0.00..34725.20 rows=14502 width=22) (actual time=43.640..1537.536 rows=98280 loops=3)
+                 Filter: ((discharge_date >= admission_date) AND (visit_type = 'inpatient'::text) AND (discharge_disposition <> ALL ('{expired,against_advice,transferred}'::text[])) AND (discharge_date <= ($1 - 30)))
+                 Rows Removed by Filter: 456472
+                 Buffers: shared hit=1441 read=16815
+   ->  MixedAggregate  (cost=51218.62..56340.84 rows=13 width=95) (actual time=8238.919..8238.958 rows=13 loops=1)
+         Hash Key: s.specialty_name
+         Group Key: ()
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=4324 read=50445, temp read=5577 written=5577
+         ->  Hash Right Join  (cost=51218.62..56089.44 rows=20089 width=18) (actual time=6420.732..7978.162 rows=294840 loops=1)
+               Hash Cond: (st_1.encounter_id = st.encounter_id)
+               Buffers: shared hit=4324 read=50445, temp read=5577 written=5577
+               ->  Hash Semi Join  (cost=50401.85..54564.34 rows=1924 width=4) (actual time=1598.906..2833.702 rows=30576 loops=1)
+                     Hash Cond: (st_1.patient_id = n.patient_id)
+                     Join Filter: (((n.admission_date - st_1.discharge_date) >= 1) AND ((n.admission_date - st_1.discharge_date) <= 30))
+                     Rows Removed by Join Filter: 993432
+                     Buffers: shared hit=1537 read=16719, temp read=4197 written=3026
+                     ->  CTE Scan on stays st_1  (cost=0.00..783.11 rows=34631 width=12) (actual time=0.097..213.000 rows=274464 loops=1)
+                           Filter: (discharge_disposition <> 'planned_readmission'::text)
+                           Rows Removed by Filter: 20376
+                           Buffers: temp read=1172 written=1
+                     ->  Hash  (cost=39059.20..39059.20 rows=691332 width=8) (actual time=1596.570..1596.571 rows=696144 loops=1)
+                           Buckets: 262144  Batches: 8  Memory Usage: 5456kB
+                           Buffers: shared hit=1537 read=16719, temp written=2077
+                           ->  Seq Scan on encounters n  (cost=0.00..39059.20 rows=691332 width=8) (actual time=0.105..1182.217 rows=696144 loops=1)
+                                 Filter: (visit_type = ANY ('{inpatient,emergency}'::text[]))
+                                 Rows Removed by Filter: 968112
+                                 Buffers: shared hit=1537 read=16719
+               ->  Hash  (cost=790.67..790.67 rows=2088 width=18) (actual time=4821.188..4821.202 rows=294840 loops=1)
+                     Buckets: 262144 (originally 4096)  Batches: 4 (originally 1)  Memory Usage: 6362kB
+                     Buffers: shared hit=2787 read=33726, temp written=2188
+                     ->  Hash Join  (cost=1.27..790.67 rows=2088 width=18) (actual time=1523.136..4024.516 rows=294840 loops=1)
+                           Hash Cond: (st.specialty_id = s.specialty_id)
+                           Buffers: shared hit=2787 read=33726, temp written=1171
+                           ->  CTE Scan on stays st  (cost=0.00..696.10 rows=34805 width=8) (actual time=1523.040..3239.803 rows=294840 loops=1)
+                                 Buffers: shared hit=2786 read=33726, temp written=1171
+                           ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.056..0.057 rows=12 loops=1)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=1
+                                 ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=0.037..0.041 rows=12 loops=1)
+                                       Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=226
+ Planning Time: 2.074 ms
+ JIT:
+   Functions: 59
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 12.116 ms, Inlining 0.000 ms, Optimization 5.487 ms, Emission 270.977 ms, Total 288.581 ms
+ Execution Time: 8302.551 ms
+(70 rows)
+

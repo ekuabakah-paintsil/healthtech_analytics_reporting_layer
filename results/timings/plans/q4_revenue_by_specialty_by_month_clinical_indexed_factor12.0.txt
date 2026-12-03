@@ -1,0 +1,45 @@
+                                                                               QUERY PLAN                                                                                
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=89156.73..91792.17 rows=8760 width=140) (actual time=5529.413..5632.082 rows=312 loops=1)
+   Group Key: ((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date), (COALESCE(s.specialty_name, '(no matching encounter)'::text))
+   Buffers: shared hit=1215 read=32512, temp read=14070 written=14212
+   ->  Gather Merge  (cost=89156.73..91200.87 rows=17520 width=108) (actual time=5529.400..5631.219 rows=936 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=1215 read=32512, temp read=14070 written=14212
+         ->  Sort  (cost=88156.70..88178.60 rows=8760 width=108) (actual time=5526.771..5526.787 rows=312 loops=3)
+               Sort Key: ((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date), (COALESCE(s.specialty_name, '(no matching encounter)'::text))
+               Sort Method: quicksort  Memory: 82kB
+               Buffers: shared hit=1215 read=32512, temp read=14070 written=14212
+               Worker 0:  Sort Method: quicksort  Memory: 82kB
+               Worker 1:  Sort Method: quicksort  Memory: 82kB
+               ->  Partial HashAggregate  (cost=87385.97..87583.07 rows=8760 width=108) (actual time=5526.374..5526.551 rows=312 loops=3)
+                     Group Key: (date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date, COALESCE(s.specialty_name, '(no matching encounter)'::text)
+                     Batches: 1  Memory Usage: 657kB
+                     Buffers: shared hit=1183 read=32512, temp read=14070 written=14212
+                     Worker 0:  Batches: 1  Memory Usage: 657kB
+                     Worker 1:  Batches: 1  Memory Usage: 657kB
+                     ->  Hash Left Join  (cost=36537.85..78847.72 rows=683060 width=49) (actual time=1685.658..4239.140 rows=546448 loops=3)
+                           Hash Cond: (e.specialty_id = s.specialty_id)
+                           Buffers: shared hit=1183 read=32512, temp read=14070 written=14212
+                           ->  Parallel Hash Left Join  (cost=36536.57..71297.21 rows=683060 width=21) (actual time=1685.619..2903.149 rows=546448 loops=3)
+                                 Hash Cond: (b.encounter_id = e.encounter_id)
+                                 Buffers: shared hit=1180 read=32512, temp read=14070 written=14212
+                                 ->  Parallel Seq Scan on billing b  (cost=0.00..22254.60 rows=683060 width=21) (actual time=0.049..431.584 rows=546448 loops=3)
+                                       Buffers: shared hit=576 read=14848
+                                 ->  Parallel Hash  (cost=25168.70..25168.70 rows=692870 width=8) (actual time=804.573..804.574 rows=554752 loops=3)
+                                       Buckets: 262144  Batches: 16  Memory Usage: 6176kB
+                                       Buffers: shared hit=576 read=17664, temp written=5424
+                                       ->  Parallel Seq Scan on encounters e  (cost=0.00..25168.70 rows=692870 width=8) (actual time=0.025..375.684 rows=554752 loops=3)
+                                             Buffers: shared hit=576 read=17664
+                           ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.023..0.024 rows=12 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=3
+                                 ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=0.018..0.019 rows=12 loops=3)
+                                       Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=335
+ Planning Time: 0.972 ms
+ Execution Time: 5632.443 ms
+(41 rows)
+

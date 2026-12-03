@@ -1,0 +1,45 @@
+                                                                               QUERY PLAN                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize GroupAggregate  (cost=30917.88..33553.33 rows=8760 width=140) (actual time=3222.315..3310.492 rows=312 loops=1)
+   Group Key: ((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date), (COALESCE(s.specialty_name, '(no matching encounter)'::text))
+   Buffers: shared hit=1215 read=10080, temp read=4329 written=4360
+   ->  Gather Merge  (cost=30917.88..32962.03 rows=17520 width=108) (actual time=3222.279..3308.453 rows=936 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=1215 read=10080, temp read=4329 written=4360
+         ->  Sort  (cost=29917.86..29939.76 rows=8760 width=108) (actual time=3217.017..3217.640 rows=312 loops=3)
+               Sort Key: ((date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date), (COALESCE(s.specialty_name, '(no matching encounter)'::text))
+               Sort Method: quicksort  Memory: 82kB
+               Buffers: shared hit=1215 read=10080, temp read=4329 written=4360
+               Worker 0:  Sort Method: quicksort  Memory: 82kB
+               Worker 1:  Sort Method: quicksort  Memory: 82kB
+               ->  Partial HashAggregate  (cost=29147.12..29344.22 rows=8760 width=108) (actual time=3215.858..3216.938 rows=312 loops=3)
+                     Group Key: (date_trunc('month'::text, (b.billed_at)::timestamp with time zone))::date, COALESCE(s.specialty_name, '(no matching encounter)'::text)
+                     Batches: 1  Memory Usage: 657kB
+                     Buffers: shared hit=1183 read=10080, temp read=4329 written=4360
+                     Worker 0:  Batches: 1  Memory Usage: 657kB
+                     Worker 1:  Batches: 1  Memory Usage: 657kB
+                     ->  Hash Left Join  (cost=12201.07..26301.04 rows=227687 width=49) (actual time=677.624..2533.565 rows=182149 loops=3)
+                           Hash Cond: (e.specialty_id = s.specialty_id)
+                           Buffers: shared hit=1183 read=10080, temp read=4329 written=4360
+                           ->  Parallel Hash Left Join  (cost=12199.80..23783.35 rows=227687 width=21) (actual time=677.571..1488.733 rows=182149 loops=3)
+                                 Hash Cond: (b.encounter_id = e.encounter_id)
+                                 Buffers: shared hit=1180 read=10080, temp read=4329 written=4360
+                                 ->  Parallel Seq Scan on billing b  (cost=0.00..7412.87 rows=227687 width=21) (actual time=0.060..211.175 rows=182149 loops=3)
+                                       Buffers: shared hit=576 read=4560
+                                 ->  Parallel Hash  (cost=8407.47..8407.47 rows=231147 width=8) (actual time=213.725..213.726 rows=184917 loops=3)
+                                       Buckets: 262144  Batches: 4  Memory Usage: 7520kB
+                                       Buffers: shared hit=576 read=5520, temp written=1440
+                                       ->  Parallel Seq Scan on encounters e  (cost=0.00..8407.47 rows=231147 width=8) (actual time=0.032..82.668 rows=184917 loops=3)
+                                             Buffers: shared hit=576 read=5520
+                           ->  Hash  (cost=1.12..1.12 rows=12 width=18) (actual time=0.029..0.030 rows=12 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                 Buffers: shared hit=3
+                                 ->  Seq Scan on specialties s  (cost=0.00..1.12 rows=12 width=18) (actual time=0.020..0.023 rows=12 loops=3)
+                                       Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=256
+ Planning Time: 0.694 ms
+ Execution Time: 3310.954 ms
+(41 rows)
+

@@ -1,0 +1,59 @@
+                                                                                          QUERY PLAN                                                                                          
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2356601529.15..2356601529.21 rows=25 width=126) (actual time=26286.799..26339.786 rows=25 loops=1)
+   Buffers: shared hit=1411 read=50208, temp read=60387 written=60497
+   ->  Sort  (cost=2356601529.15..2360601529.15 rows=1600000000 width=126) (actual time=25920.983..25973.964 rows=25 loops=1)
+         Sort Key: (count(*)) DESC, (upper(replace(TRIM(BOTH FROM diagnoses.icd10_code), '.'::text, ''::text))), procedures.cpt_code
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=1411 read=50208, temp read=60387 written=60497
+         ->  HashAggregate  (cost=1910462286.08..2311450679.63 rows=1600000000 width=126) (actual time=25920.366..25973.704 rows=300 loops=1)
+               Group Key: (upper(replace(TRIM(BOTH FROM diagnoses.icd10_code), '.'::text, ''::text))), diagnoses.icd10_description, procedures.cpt_code, procedures.cpt_description
+               Planned Partitions: 256  Batches: 1  Memory Usage: 849kB
+               Buffers: shared hit=1408 read=50208, temp read=60387 written=60497
+               ->  Merge Join  (cost=407707.82..83050711.38 rows=5475390486 width=118) (actual time=11472.684..22569.649 rows=2821512 loops=1)
+                     Merge Cond: (procedures.encounter_id = diagnoses.encounter_id)
+                     Buffers: shared hit=1408 read=50208, temp read=60387 written=60497
+                     ->  Unique  (cost=107413.29..269080.83 rows=847069 width=51) (actual time=2433.590..4763.344 rows=1516524 loops=1)
+                           Buffers: shared hit=704 read=17040, temp read=16539 written=16575
+                           ->  Gather Merge  (cost=107413.29..259602.56 rows=1263770 width=51) (actual time=2433.590..4167.590 rows=1516524 loops=1)
+                                 Workers Planned: 2
+                                 Workers Launched: 2
+                                 Buffers: shared hit=704 read=17040, temp read=16539 written=16575
+                                 ->  Unique  (cost=106413.27..112732.12 rows=631885 width=51) (actual time=2268.416..2646.839 rows=505508 loops=3)
+                                       Buffers: shared hit=704 read=17040, temp read=16539 written=16575
+                                       ->  Sort  (cost=106413.27..107992.98 rows=631885 width=51) (actual time=2268.413..2445.802 rows=505508 loops=3)
+                                             Sort Key: procedures.encounter_id, procedures.cpt_code, procedures.cpt_description
+                                             Sort Method: external merge  Disk: 41864kB
+                                             Buffers: shared hit=704 read=17040, temp read=16539 written=16575
+                                             Worker 0:  Sort Method: external merge  Disk: 23432kB
+                                             Worker 1:  Sort Method: external merge  Disk: 25240kB
+                                             ->  Parallel Seq Scan on procedures  (cost=0.00..23934.85 rows=631885 width=51) (actual time=517.637..1060.219 rows=505508 loops=3)
+                                                   Buffers: shared hit=576 read=17040
+                     ->  Materialize  (cost=300294.53..643416.86 rows=1292785 width=75) (actual time=9039.011..15315.396 rows=3977508 loops=1)
+                           Buffers: shared hit=704 read=33168, temp read=43848 written=43922
+                           ->  Unique  (cost=300294.53..627257.05 rows=1292785 width=75) (actual time=9039.006..13893.879 rows=3042144 loops=1)
+                                 Buffers: shared hit=704 read=33168, temp read=43848 written=43922
+                                 ->  Gather Merge  (cost=300294.53..608087.83 rows=2555896 width=75) (actual time=9039.005..12563.729 rows=3058596 loops=1)
+                                       Workers Planned: 2
+                                       Workers Launched: 2
+                                       Buffers: shared hit=704 read=33168, temp read=43848 written=43922
+                                       ->  Unique  (cost=299294.51..312073.99 rows=1277948 width=75) (actual time=8922.379..9626.704 rows=1019532 loops=3)
+                                             Buffers: shared hit=704 read=33168, temp read=43848 written=43922
+                                             ->  Sort  (cost=299294.51..302489.38 rows=1277948 width=75) (actual time=8922.376..9227.373 rows=1022448 loops=3)
+                                                   Sort Key: diagnoses.encounter_id, (upper(replace(TRIM(BOTH FROM diagnoses.icd10_code), '.'::text, ''::text))), diagnoses.icd10_description
+                                                   Sort Method: external merge  Disk: 60872kB
+                                                   Buffers: shared hit=704 read=33168, temp read=43848 written=43922
+                                                   Worker 0:  Sort Method: external merge  Disk: 57328kB
+                                                   Worker 1:  Sort Method: external merge  Disk: 57248kB
+                                                   ->  Parallel Seq Scan on diagnoses  (cost=0.00..56108.09 rows=1277948 width=75) (actual time=462.799..4084.548 rows=1022448 loops=3)
+                                                         Buffers: shared hit=576 read=33168
+ Planning:
+   Buffers: shared hit=121
+ Planning Time: 0.737 ms
+ JIT:
+   Functions: 32
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 5.547 ms, Inlining 2082.579 ms, Optimization 708.209 ms, Emission 515.705 ms, Total 3312.041 ms
+ Execution Time: 26384.240 ms
+(55 rows)
+

@@ -1,0 +1,36 @@
+                                                                             QUERY PLAN                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=41.29..41.35 rows=25 width=164) (actual time=0.748..0.754 rows=25 loops=1)
+   Buffers: shared hit=78
+   ->  Sort  (cost=41.29..42.04 rows=300 width=164) (actual time=0.746..0.749 rows=25 loops=1)
+         Sort Key: a.encounters_with_both DESC, (replace(d.icd10_code, '.'::text, ''::text)), p.cpt_code
+         Sort Method: top-N heapsort  Memory: 32kB
+         Buffers: shared hit=78
+         ->  Nested Loop  (cost=0.32..32.82 rows=300 width=164) (actual time=0.044..0.553 rows=300 loops=1)
+               Buffers: shared hit=72
+               ->  Nested Loop  (cost=0.16..19.35 rows=300 width=72) (actual time=0.022..0.269 rows=300 loops=1)
+                     Buffers: shared hit=42
+                     ->  Seq Scan on agg_dx_px_pair a  (cost=0.00..5.00 rows=300 width=12) (actual time=0.009..0.039 rows=300 loops=1)
+                           Buffers: shared hit=2
+                     ->  Memoize  (cost=0.16..0.34 rows=1 width=68) (actual time=0.000..0.000 rows=1 loops=300)
+                           Cache Key: a.diagnosis_key
+                           Cache Mode: logical
+                           Hits: 280  Misses: 20  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                           Buffers: shared hit=40
+                           ->  Index Scan using dim_diagnosis_pkey on dim_diagnosis d  (cost=0.15..0.33 rows=1 width=68) (actual time=0.001..0.001 rows=1 loops=20)
+                                 Index Cond: (diagnosis_key = a.diagnosis_key)
+                                 Buffers: shared hit=40
+               ->  Memoize  (cost=0.16..0.34 rows=1 width=68) (actual time=0.000..0.000 rows=1 loops=300)
+                     Cache Key: a.procedure_key
+                     Cache Mode: logical
+                     Hits: 285  Misses: 15  Evictions: 0  Overflows: 0  Memory Usage: 3kB
+                     Buffers: shared hit=30
+                     ->  Index Scan using dim_procedure_pkey on dim_procedure p  (cost=0.15..0.33 rows=1 width=68) (actual time=0.002..0.002 rows=1 loops=15)
+                           Index Cond: (procedure_key = a.procedure_key)
+                           Buffers: shared hit=30
+ Planning:
+   Buffers: shared hit=171
+ Planning Time: 0.969 ms
+ Execution Time: 0.842 ms
+(32 rows)
+

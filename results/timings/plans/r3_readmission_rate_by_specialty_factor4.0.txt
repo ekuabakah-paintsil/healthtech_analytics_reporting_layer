@@ -1,0 +1,29 @@
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=20557.28..20557.78 rows=201 width=113) (actual time=296.100..296.103 rows=13 loops=1)
+   Sort Key: ((s.specialty_name IS NULL)), (round(((100.0 * (count(*) FILTER (WHERE f.readmitted_literal))::numeric) / (count(*))::numeric), 2)) DESC
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=201 read=6410
+   ->  MixedAggregate  (cost=37.00..20549.59 rows=201 width=113) (actual time=296.048..296.062 rows=13 loops=1)
+         Hash Key: s.specialty_name
+         Group Key: ()
+         Batches: 1  Memory Usage: 40kB
+         Buffers: shared hit=193 read=6410
+         ->  Hash Join  (cost=37.00..13641.41 rows=552293 width=33) (actual time=0.053..186.474 rows=552492 loops=1)
+               Hash Cond: (f.specialty_key = s.specialty_key)
+               Buffers: shared hit=193 read=6410
+               ->  Seq Scan on fact_encounter f  (cost=0.00..12149.52 rows=552293 width=5) (actual time=0.025..87.766 rows=552492 loops=1)
+                     Filter: is_closed
+                     Rows Removed by Filter: 2260
+                     Buffers: shared hit=192 read=6410
+               ->  Hash  (cost=22.00..22.00 rows=1200 width=36) (actual time=0.013..0.013 rows=13 loops=1)
+                     Buckets: 2048  Batches: 1  Memory Usage: 17kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on dim_specialty s  (cost=0.00..22.00 rows=1200 width=36) (actual time=0.006..0.008 rows=13 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=283
+ Planning Time: 0.623 ms
+ Execution Time: 296.199 ms
+(25 rows)
+

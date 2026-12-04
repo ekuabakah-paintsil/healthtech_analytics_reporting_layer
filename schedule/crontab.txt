@@ -1,0 +1,7 @@
+# crontab.txt: the nightly refresh for Linux/macOS, every day at 02:00.
+# Replace /path/to/healthtech_reporting_layer with the project folder, then install with:
+#   crontab -e        (and paste the line below)
+# Check it with:  crontab -l
+#
+# minute hour day month weekday  command
+0 2 * * * bash /path/to/healthtech_reporting_layer/schedule/nightly_refresh.sh

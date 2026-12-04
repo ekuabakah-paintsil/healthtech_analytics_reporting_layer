@@ -20,3 +20,6 @@ data/
 
 # Zip bundles downloaded during the lab
 *.zip
+
+# Nightly refresh logs (schedule/), kept on the machine that runs them
+logs/

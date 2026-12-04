@@ -1,5 +1,5 @@
 -- run_load.sql: refreshes the whole reporting layer from the clinical schema.
---   docker compose exec db psql -U healthtech -d healthtech -f load/run_load.sql
+--   docker compose exec db psql -f load/run_load.sql
 -- One transaction: readers see the old data until COMMIT, never half a refresh, and an
 -- error anywhere undoes everything. Safe to run twice. A second refresh started while
 -- one is running finds the lock taken and stops, rather than loading twice (topic 11.2).

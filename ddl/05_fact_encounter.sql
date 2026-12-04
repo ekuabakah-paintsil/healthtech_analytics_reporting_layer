@@ -15,10 +15,10 @@ CREATE TABLE fact_encounter (                                          -- one ro
   department_key         integer NOT NULL REFERENCES dim_department,   -- 0 = unknown (before July 2025)
   admission_date_key     date    NOT NULL REFERENCES dim_date,         -- day admitted
   discharge_date_key     date    REFERENCES dim_date,                  -- day discharged; NULL = never closed
-  visit_type             text    NOT NULL  -- type of visit, required...
+  visit_type             text    NOT NULL  -- type of visit, required
                          CHECK (visit_type IN ('outpatient', 'inpatient', 'emergency')),  -- allowed values only
   admission_source       text,                                         -- as recorded
-  discharge_disposition  text,                                         -- as recorded (home, expired, ...)
+  discharge_disposition  text,                                         -- as recorded (home, expired, and so on)
   length_of_stay_days    integer,                                      -- discharge minus admission, in days
   is_closed              boolean NOT NULL,                             -- has a discharge date
   has_clinical_record    boolean NOT NULL,                             -- has a diagnosis, procedure or bill

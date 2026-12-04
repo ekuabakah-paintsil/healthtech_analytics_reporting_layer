@@ -20,7 +20,6 @@ FROM reporting.agg_specialty_month a                          -- pre-computed by
 JOIN reporting.dim_specialty s USING (specialty_key)          -- turn the key into a name
 ORDER BY 1, 2, 3;                                             -- in date, then name, then type order
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/reporting_questions/r1_specialty_volume_by_month.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/reporting_questions/r1_specialty_volume_by_month.csv'

@@ -16,7 +16,6 @@ UNION ALL SELECT 'procedures',  count(*) FROM procedures                     -- 
 UNION ALL SELECT 'billing',     count(*) FROM billing                        -- one or more per encounter
 ORDER BY row_count DESC;                                                     -- biggest table first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/01_row_counts.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/01_row_counts.csv'

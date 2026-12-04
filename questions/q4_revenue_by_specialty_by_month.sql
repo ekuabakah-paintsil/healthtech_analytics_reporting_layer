@@ -24,7 +24,7 @@ SELECT date_trunc('month', b.billed_at)::date AS month,                -- first 
        count(*) AS bills,                                               -- bills in this group
        sum(b.charge_amount) AS charged,                                 -- amount billed
        sum(b.paid_amount) AS paid,                                      -- amount actually received
-       round(100.0 * sum(b.paid_amount)  -- paid as a share...
+       round(100.0 * sum(b.paid_amount)  -- paid as a share
              / nullif(sum(b.charge_amount), 0), 1) AS paid_pct          -- share of charges collected
 FROM billing b                                                          -- every bill
 LEFT JOIN encounters e ON e.encounter_id = b.encounter_id               -- its visit, if it exists
@@ -32,7 +32,6 @@ LEFT JOIN specialties s ON s.specialty_id = e.specialty_id              -- that 
 GROUP BY 1, 2                                                           -- one row per month and specialty
 ORDER BY 1, 2;                                                          -- in date, then name order
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/questions/q4_revenue_by_specialty_by_month.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/questions/q4_revenue_by_specialty_by_month.csv'

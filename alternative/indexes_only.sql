@@ -2,7 +2,7 @@
 -- database", tested WITHOUT touching it. Copies the clinical tables into a separate schema,
 -- gives them the keys and indexes a database administrator would add, and nothing else:
 -- no reshaping, no pre-computed answers. The as-is questions are then timed against it.
---   docker compose exec db psql -U healthtech -d healthtech -f alternative/indexes_only.sql
+--   docker compose exec db psql -f alternative/indexes_only.sql
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on

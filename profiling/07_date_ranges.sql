@@ -25,7 +25,6 @@ FROM (                                                   -- stack every date col
 GROUP BY col                                             -- one row per date column
 ORDER BY col;                                            -- alphabetical
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/07_date_ranges.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/07_date_ranges.csv'

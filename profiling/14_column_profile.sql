@@ -18,7 +18,7 @@ WITH v AS (                                                        -- every valu
   CROSS JOIN LATERAL jsonb_each(t.j) kv),                         -- split each row into columns
 freq AS (                                                          -- how often each value occurs
   SELECT tbl, col, val, count(*) AS n,                             -- one row per distinct value
-         row_number() OVER (PARTITION BY tbl, col  -- number values within each column...
+         row_number() OVER (PARTITION BY tbl, col  -- number values within each column
            ORDER BY (val = 'null'::jsonb), count(*) DESC) AS rk    -- rank by frequency, NULL last
   FROM v GROUP BY tbl, col, val),  -- one row per column value
 profile AS (                                                       -- the profile, before hiding
@@ -27,24 +27,23 @@ SELECT tbl AS table_name, col AS column_name,                      -- which colu
   sum(n) AS total_rows,                                            -- rows in the table
   coalesce(sum(n) FILTER (WHERE val = 'null'::jsonb), 0) AS nulls, -- empty values
   count(*) FILTER (WHERE val <> 'null'::jsonb) AS distinct_values, -- different values seen
-  CASE WHEN bool_and(jsonb_typeof(val) IN ('number', 'null'))     -- numbers compare as numbers...
+  CASE WHEN bool_and(jsonb_typeof(val) IN ('number', 'null'))     -- numbers compare as numbers
        THEN (min((val #>> '{}')::numeric) FILTER (WHERE jsonb_typeof(val) = 'number'))::text  -- smallest number
-       ELSE min(val #>> '{}') END AS min_value,                    -- ...text and dates as text
+       ELSE min(val #>> '{}') END AS min_value,                    -- text and dates as text
   CASE WHEN bool_and(jsonb_typeof(val) IN ('number', 'null'))  -- same test for the largest value
        THEN (max((val #>> '{}')::numeric) FILTER (WHERE jsonb_typeof(val) = 'number'))::text  -- largest number
        ELSE max(val #>> '{}') END AS max_value,                    -- largest value
   min(length(val #>> '{}')) AS shortest,                           -- shortest value, in characters
   max(length(val #>> '{}')) AS longest,                            -- longest value, in characters
-  string_agg((val #>> '{}') || ' (' || n || ')', ' | ' ORDER BY rk)  -- join values as "value (count)"...
+  string_agg((val #>> '{}') || ' (' || n || ')', ' | ' ORDER BY rk)  -- join values as "value (count)"
     FILTER (WHERE rk <= 3 AND val <> 'null'::jsonb) AS top_3_values -- most common, with counts
 FROM freq  -- read the frequency table
 GROUP BY tbl, col)                                                 -- one result row per column
 SELECT table_name, column_name, total_rows, nulls, distinct_values, -- counts are safe to share
-  CASE WHEN hide THEN '(hidden)' ELSE min_value END AS min_value,   -- no real names or NPIs...
-  CASE WHEN hide THEN '(hidden)' ELSE max_value END AS max_value,   -- ...in the smallest or largest
+  CASE WHEN hide THEN '(hidden)' ELSE min_value END AS min_value,   -- no real names or NPIs
+  CASE WHEN hide THEN '(hidden)' ELSE max_value END AS max_value,   -- in the smallest or largest
   shortest, longest,                                                -- lengths reveal nothing
-  CASE WHEN hide THEN '(hidden)' ELSE top_3_values END AS top_3_values  -- ...or the most common
+  CASE WHEN hide THEN '(hidden)' ELSE top_3_values END AS top_3_values  -- or the most common
 FROM profile ORDER BY table_name, column_name;                      -- alphabetical
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/14_column_profile.csv
 \echo 'Saved results/profiling/14_column_profile.csv'

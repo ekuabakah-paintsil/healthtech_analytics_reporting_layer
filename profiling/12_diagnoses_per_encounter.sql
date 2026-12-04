@@ -22,7 +22,6 @@ FROM (SELECT e.encounter_id,                                       -- one row pe
 GROUP BY 1                                                         -- one row per status
 ORDER BY encounters DESC;                                          -- most common first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/12_diagnoses_per_encounter.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/12_diagnoses_per_encounter.csv'

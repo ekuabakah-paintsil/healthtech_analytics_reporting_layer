@@ -4,12 +4,12 @@
 
 SET search_path TO reporting, clinical;  -- write to reporting, read from clinical
 
-INSERT INTO dim_date (date_key, month_start, year, month, quarter)        -- one row per day...
+INSERT INTO dim_date (date_key, month_start, year, month, quarter)        -- one row per day
 SELECT d::date, date_trunc('month', d)::date,                             -- the day, its month
        extract(year FROM d), extract(month FROM d), extract(quarter FROM d)  -- year, month, quarter
-FROM generate_series(                                                     -- ...for every day between
+FROM generate_series(                                                     -- for every day between
        (SELECT least(min(admission_date), min(discharge_date)) FROM encounters),  -- the earliest visit date
-       (SELECT greatest(max(admission_date), max(discharge_date),  -- the latest of visit dates...
+       (SELECT greatest(max(admission_date), max(discharge_date),  -- the latest of visit dates
                         (SELECT max(billed_at) FROM billing)) FROM encounters),   -- and the latest date seen
        interval '1 day') AS d  -- one step per day
 ON CONFLICT (date_key) DO NOTHING;                                        -- days already there stay

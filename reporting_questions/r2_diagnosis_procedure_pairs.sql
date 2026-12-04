@@ -21,7 +21,6 @@ ORDER BY a.encounters_with_both DESC,                         -- most common fir
          replace(d.icd10_code, '.', ''), p.cpt_code           -- ties in code order (as q2)
 LIMIT 25;                                                     -- top 25 pairs
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/reporting_questions/r2_diagnosis_procedure_pairs.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/reporting_questions/r2_diagnosis_procedure_pairs.csv'

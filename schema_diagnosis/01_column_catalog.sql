@@ -9,17 +9,17 @@
 SELECT c.table_name,                                                   -- which table
        c.ordinal_position AS position,                                 -- column order in the table
        c.column_name,                                                  -- which column
-       CASE WHEN c.data_type = 'numeric'                               -- show precision for money...
+       CASE WHEN c.data_type = 'numeric'                               -- show precision for money
             THEN format('numeric(%s,%s)', c.numeric_precision, c.numeric_scale)  -- numeric(precision,scale)
-            ELSE c.data_type END AS data_type,                         -- ...otherwise the plain type
+            ELSE c.data_type END AS data_type,                         -- otherwise the plain type
        c.is_nullable AS nulls_allowed,                                 -- YES = NULL accepted
-       coalesce(k.kinds, 'none') AS constraints,                       -- PRIMARY KEY, FOREIGN KEY, UNIQUE...
+       coalesce(k.kinds, 'none') AS constraints,                       -- PRIMARY KEY, FOREIGN KEY, UNIQUE
        EXISTS (SELECT 1                                                -- is any index on this column?
-               FROM pg_index i  -- every index...
+               FROM pg_index i  -- every index
                JOIN pg_attribute a ON a.attrelid = i.indrelid          -- the indexed table's columns
-               WHERE i.indrelid = format('clinical.%I', c.table_name)::regclass  -- ...on this table
-                 AND a.attname = c.column_name                         -- this column...
-                 AND a.attnum = ANY (i.indkey)) AS indexed             -- ...is part of the index
+               WHERE i.indrelid = format('clinical.%I', c.table_name)::regclass  -- on this table
+                 AND a.attname = c.column_name                         -- this column
+                 AND a.attnum = ANY (i.indkey)) AS indexed             -- is part of the index
 FROM information_schema.columns c                                      -- one row per column
 LEFT JOIN (SELECT kcu.table_name, kcu.column_name,                     -- constraints per column
                   string_agg(tc.constraint_type, ', ') AS kinds        -- e.g. "PRIMARY KEY"
@@ -32,7 +32,6 @@ LEFT JOIN (SELECT kcu.table_name, kcu.column_name,                     -- constr
 WHERE c.table_schema = 'clinical'                                      -- only the clinical tables
 ORDER BY c.table_name, c.ordinal_position;                             -- tables in order, columns in order
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) schema_diagnosis_results/01_column_catalog.csv
 -- Confirm on screen where the result went.
 \echo 'Saved schema_diagnosis_results/01_column_catalog.csv'

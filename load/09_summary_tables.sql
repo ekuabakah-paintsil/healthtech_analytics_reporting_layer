@@ -22,6 +22,6 @@ GROUP BY 1, 2;                                                   -- one row per 
 DELETE FROM agg_dx_px_pair;                                      -- Q2: clear, then rebuild
 INSERT INTO agg_dx_px_pair  -- columns in table order
 SELECT bd.diagnosis_key, bp.procedure_key, count(*)              -- condition, procedure, visits
-FROM bridge_encounter_diagnosis bd                               -- each visit's conditions...
-JOIN bridge_encounter_procedure bp USING (encounter_id)          -- ...paired with its procedures
+FROM bridge_encounter_diagnosis bd                               -- each visit's conditions
+JOIN bridge_encounter_procedure bp USING (encounter_id)          -- paired with its procedures
 GROUP BY 1, 2;                                                   -- one row per pair

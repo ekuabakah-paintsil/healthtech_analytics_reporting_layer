@@ -9,9 +9,9 @@ SELECT d.encounter_id, dg.diagnosis_key,                       -- visit and cond
        bool_or(d.is_primary)                                   -- primary if any of its rows says so
 FROM diagnoses d                                               -- every diagnosis row
 JOIN dim_diagnosis dg                                          -- matched to its tidied code
-  ON dg.icd10_code = CASE WHEN length(upper(replace(trim(d.icd10_code), '.', ''))) > 3  -- tidied code: no dot or spaces...
-                          THEN left(upper(replace(trim(d.icd10_code), '.', '')), 3) || '.'  -- ...dot put back after 3 characters...
-                               || substr(upper(replace(trim(d.icd10_code), '.', '')), 4)  -- ...for codes longer than 3
+  ON dg.icd10_code = CASE WHEN length(upper(replace(trim(d.icd10_code), '.', ''))) > 3  -- tidied code: no dot or spaces
+                          THEN left(upper(replace(trim(d.icd10_code), '.', '')), 3) || '.'  -- dot put back after 3 characters
+                               || substr(upper(replace(trim(d.icd10_code), '.', '')), 4)  -- for codes longer than 3
                           ELSE upper(replace(trim(d.icd10_code), '.', '')) END  -- same rule as 04
 JOIN fact_encounter f ON f.encounter_id = d.encounter_id       -- only visits that exist
 GROUP BY d.encounter_id, dg.diagnosis_key;                     -- one row per visit and condition

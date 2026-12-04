@@ -24,7 +24,6 @@ FROM (                                                        -- stack the coded
 GROUP BY col, val                                             -- one row per distinct value
 ORDER BY col, lower(trim(val)), row_count DESC;               -- near-identical spellings sit together
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/04_coded_values.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/04_coded_values.csv'

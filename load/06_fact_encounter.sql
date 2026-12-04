@@ -25,8 +25,8 @@ SELECT e.encounter_id,                                        -- visit ID
 FROM encounters e                                             -- every visit
 JOIN encounter_flags f USING (encounter_id)                   -- its flags (from 05)
 JOIN dim_patient dp ON dp.patient_id = e.patient_id           -- its patient key
-JOIN dim_provider pv ON pv.provider_id = e.provider_id        -- its provider key...
-                    AND e.admission_date BETWEEN pv.valid_from AND pv.valid_to  -- ...for that date
+JOIN dim_provider pv ON pv.provider_id = e.provider_id        -- its provider key
+                    AND e.admission_date BETWEEN pv.valid_from AND pv.valid_to  -- for that date
 JOIN dim_specialty ds ON ds.specialty_id = e.specialty_id     -- its specialty key
 LEFT JOIN dim_department dd ON dd.department_id = e.department_id  -- its department key, if any
 LEFT JOIN readmitted_literal rl USING (encounter_id)          -- marked if readmitted (brief's wording)

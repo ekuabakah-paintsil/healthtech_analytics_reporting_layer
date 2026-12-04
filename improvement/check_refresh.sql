@@ -1,6 +1,6 @@
 -- check_refresh.sql: the morning check. One line: did last night's refresh run, is it
 -- recent, and did its totals match the clinical system?
---   docker compose exec db psql -U healthtech -d healthtech -f improvement/check_refresh.sql
+--   docker compose exec db psql -f improvement/check_refresh.sql
 -- OK      = refreshed within the last 26 hours and reconciled.
 -- STALE   = the last good refresh is older than 26 hours: last night's did not run or failed.
 -- NEVER   = no refresh has ever been published.

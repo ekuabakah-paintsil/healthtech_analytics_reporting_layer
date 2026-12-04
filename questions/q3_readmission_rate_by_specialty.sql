@@ -24,23 +24,22 @@ WITH discharges AS (                                                 -- every cl
   SELECT encounter_id, patient_id, specialty_id, admission_date, discharge_date  -- the columns needed
   FROM encounters WHERE discharge_date IS NOT NULL),                 -- unclosed visits cannot be judged
 readmitted AS (                                                      -- discharges followed by a return
-  SELECT d.encounter_id FROM discharges d                            -- a discharge is kept when...
-  WHERE EXISTS (SELECT 1 FROM encounters n                           -- ...another visit exists...
-                WHERE n.patient_id = d.patient_id                    -- ...for the same patient...
-                  AND (n.admission_date, n.encounter_id)  -- compare (date, ID) pairs...
-                    > (d.admission_date, d.encounter_id)             -- ...that came after this one...
-                  AND n.admission_date - d.discharge_date BETWEEN 0 AND 30))  -- ...0-30 days after discharge
+  SELECT d.encounter_id FROM discharges d                            -- a discharge is kept when
+  WHERE EXISTS (SELECT 1 FROM encounters n                           -- another visit exists
+                WHERE n.patient_id = d.patient_id                    -- for the same patient
+                  AND (n.admission_date, n.encounter_id)  -- compare (date, ID) pairs
+                    > (d.admission_date, d.encounter_id)             -- that came after this one
+                  AND n.admission_date - d.discharge_date BETWEEN 0 AND 30))  -- 0-30 days after discharge
 SELECT coalesce(s.specialty_name, 'ALL SPECIALTIES') AS specialty,   -- name, or the network total
        count(*) AS discharges,                                       -- closed visits
        count(r.encounter_id) AS readmissions,                        -- followed by a visit within 30 days
        round(100.0 * count(r.encounter_id) / count(*), 2) AS readmission_rate_pct  -- as % of discharges
-FROM discharges d                                                    -- every discharge...
-LEFT JOIN readmitted r USING (encounter_id)                          -- ...marked if it was readmitted...
-JOIN specialties s ON s.specialty_id = d.specialty_id                -- ...with its specialty name
+FROM discharges d                                                    -- every discharge
+LEFT JOIN readmitted r USING (encounter_id)                          -- marked if it was readmitted
+JOIN specialties s ON s.specialty_id = d.specialty_id                -- with its specialty name
 GROUP BY ROLLUP (s.specialty_name)                                   -- per specialty, plus a total row
 ORDER BY (s.specialty_name IS NULL), readmission_rate_pct DESC;      -- specialties first, total last
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/questions/q3_readmission_rate_by_specialty.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/questions/q3_readmission_rate_by_specialty.csv'

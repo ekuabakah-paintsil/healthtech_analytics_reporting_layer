@@ -29,7 +29,6 @@ UNION ALL SELECT 'providers.specialty_id -> specialties', count(*)              
   FROM providers c WHERE NOT EXISTS (SELECT 1 FROM specialties s WHERE s.specialty_id = c.specialty_id) AND c.specialty_id IS NOT NULL  -- providers rows whose reference matches no specialties row
 ORDER BY orphan_rows DESC;                                                             -- worst relationship first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/03_orphan_references.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/03_orphan_references.csv'

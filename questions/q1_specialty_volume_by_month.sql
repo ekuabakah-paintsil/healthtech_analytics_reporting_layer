@@ -28,7 +28,6 @@ JOIN specialties s ON s.specialty_id = e.specialty_id           -- turn the spec
 GROUP BY 1, 2, 3                                                -- one row per month, specialty, visit type
 ORDER BY 1, 2, 3;                                               -- in date, then name, then type order
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/questions/q1_specialty_volume_by_month.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/questions/q1_specialty_volume_by_month.csv'

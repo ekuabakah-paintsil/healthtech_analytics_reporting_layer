@@ -27,7 +27,6 @@ UNION ALL SELECT 'bill dated before its encounter', count(*)                    
   FROM billing b JOIN encounters e USING (encounter_id) WHERE b.billed_at < e.admission_date  -- bill date earlier than visit date
 ORDER BY rows_failing DESC;                                                        -- biggest problem first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/08_date_logic.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/08_date_logic.csv'

@@ -19,20 +19,19 @@ WITH join_cols(tbl, col, points_to) AS (VALUES                     -- implied re
   ('providers',  'specialty_id',  'specialties'))                  -- provider -> specialty
 SELECT j.tbl || '.' || j.col AS join_column,                       -- e.g. diagnoses.encounter_id
        j.points_to,                                                -- the table it refers to
-       EXISTS (SELECT 1 FROM pg_index i                            -- is there an index...
-               JOIN pg_attribute a ON a.attrelid = i.indrelid      -- ...whose columns...
-               WHERE i.indrelid = format('clinical.%I', j.tbl)::regclass  -- ...on this table...
-                 AND a.attname = j.col                             -- ...include this column...
-                 AND a.attnum = i.indkey[0]) AS has_index,         -- ...as its first column?
-       EXISTS (SELECT 1 FROM pg_constraint k                       -- is there a foreign key...
-               WHERE k.conrelid = format('clinical.%I', j.tbl)::regclass  -- ...on this table...
-                 AND k.contype = 'f') AS has_foreign_key,          -- ...of any kind?
+       EXISTS (SELECT 1 FROM pg_index i                            -- is there an index
+               JOIN pg_attribute a ON a.attrelid = i.indrelid      -- whose columns
+               WHERE i.indrelid = format('clinical.%I', j.tbl)::regclass  -- on this table
+                 AND a.attname = j.col                             -- include this column
+                 AND a.attnum = i.indkey[0]) AS has_index,         -- as its first column?
+       EXISTS (SELECT 1 FROM pg_constraint k                       -- is there a foreign key
+               WHERE k.conrelid = format('clinical.%I', j.tbl)::regclass  -- on this table
+                 AND k.contype = 'f') AS has_foreign_key,          -- of any kind?
        (SELECT reltuples::bigint FROM pg_class                     -- rows read when no index helps
-         WHERE oid = format('clinical.%I', j.tbl)::regclass) AS rows_scanned_without_index  -- ...from the planner statistics
+         WHERE oid = format('clinical.%I', j.tbl)::regclass) AS rows_scanned_without_index  -- from the planner statistics
 FROM join_cols j                                                   -- one result row per join column
 ORDER BY rows_scanned_without_index DESC;                          -- costliest scans first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) schema_diagnosis_results/03_join_columns_without_index.csv
 -- Confirm on screen where the result went.
 \echo 'Saved schema_diagnosis_results/03_join_columns_without_index.csv'

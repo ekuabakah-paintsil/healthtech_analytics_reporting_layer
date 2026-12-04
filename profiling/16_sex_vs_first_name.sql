@@ -27,13 +27,12 @@ SELECT p.name AS first_name,                                       -- name (lowe
        count(*) FILTER (WHERE p.sex = 'M') AS recorded_m,          -- recorded male
        count(*) FILTER (WHERE p.sex = 'F') AS recorded_f,          -- recorded female
        count(*) FILTER (WHERE p.sex = 'unknown') AS recorded_unknown,  -- U, NULL or other
-       count(*) FILTER (WHERE n.usual IN ('M','F') AND p.sex IN ('M','F')  -- name has a usual sex, sex is known...
+       count(*) FILTER (WHERE n.usual IN ('M','F') AND p.sex IN ('M','F')  -- name has a usual sex, sex is known
                           AND p.sex <> n.usual) AS mismatched      -- known sex that contradicts name
 FROM p LEFT JOIN name_sex n ON n.first_name = p.name               -- keep names not in the list
 GROUP BY p.name, n.usual                                           -- one row per name
 ORDER BY usual_sex, first_name;                                    -- male names, then female, etc.
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/16_sex_vs_first_name.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/16_sex_vs_first_name.csv'

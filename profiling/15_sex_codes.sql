@@ -24,7 +24,6 @@ FROM patients  -- read every patients row
 GROUP BY sex                                                      -- one row per spelling
 ORDER BY standard_code, patients DESC;                            -- spellings of one code together
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/15_sex_codes.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/15_sex_codes.csv'

@@ -37,7 +37,6 @@ ORDER BY encounters_with_both DESC,                                -- most commo
          dx.icd10, px.cpt_code                                     -- ties in code order
 LIMIT 25;                                                          -- top 25 pairs
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/questions/q2_diagnosis_procedure_pairs.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/questions/q2_diagnosis_procedure_pairs.csv'

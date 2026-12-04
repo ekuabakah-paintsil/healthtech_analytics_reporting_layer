@@ -27,11 +27,10 @@ SELECT 'department hospital_name vs other rows with same hospital_id',  -- name 
        count(*) FILTER (WHERE n.names = 1),                             -- hospital has one name
        count(*) FILTER (WHERE n.names > 1),                             -- hospital has several names
        count(*) FILTER (WHERE d.hospital_id IS NULL)  -- department with no hospital
-FROM departments d  -- every department row...
+FROM departments d  -- every department row
 LEFT JOIN (SELECT hospital_id, count(DISTINCT hospital_name) AS names   -- names per hospital
-           FROM departments GROUP BY hospital_id) n USING (hospital_id);  -- ...matched to its hospital's name count
+           FROM departments GROUP BY hospital_id) n USING (hospital_id);  -- matched to its hospital's name count
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/06_copies_that_disagree.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/06_copies_that_disagree.csv'

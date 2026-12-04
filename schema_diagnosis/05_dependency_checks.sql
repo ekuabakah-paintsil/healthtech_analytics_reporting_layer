@@ -27,7 +27,6 @@ UNION ALL SELECT 'specialties: specialty_name -> specialty_id', count(*), count(
 FROM (SELECT lower(trim(specialty_name)), count(DISTINCT specialty_id) AS k FROM specialties GROUP BY 1) t  -- distinct IDs per name
 ORDER BY x_values_with_several_y DESC;                                -- broken dependencies first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) schema_diagnosis_results/05_dependency_checks.csv
 -- Confirm on screen where the result went.
 \echo 'Saved schema_diagnosis_results/05_dependency_checks.csv'

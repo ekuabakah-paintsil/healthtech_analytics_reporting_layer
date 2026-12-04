@@ -1,5 +1,5 @@
 -- run_ddl.sql: creates the whole reporting schema, in order.
---   docker compose exec db psql -U healthtech -d healthtech -f ddl/run_ddl.sql
+--   docker compose exec db psql -f ddl/run_ddl.sql
 -- Running it again starts the reporting schema from scratch (the clinical schema is untouched).
 
 -- Stop at the first error instead of carrying on.

@@ -17,7 +17,7 @@ SELECT p.city,                                               -- city as recorded
        count(*) AS patients,                                 -- patients in this city
        count(*) FILTER (WHERE p.region = c.region) AS region_matches,    -- region agrees
        count(*) FILTER (WHERE p.region <> c.region) AS region_differs,   -- region disagrees
-       round(100.0 * count(*) FILTER (WHERE p.region <> c.region)  -- disagreeing patients as a share...
+       round(100.0 * count(*) FILTER (WHERE p.region <> c.region)  -- disagreeing patients as a share
              / count(*), 1) AS differs_pct,                  -- share that disagrees
        count(DISTINCT p.region) AS regions_recorded          -- how many regions this city appears in
 FROM patients p  -- read every patient
@@ -25,7 +25,6 @@ LEFT JOIN city_region c ON c.city = lower(trim(p.city))      -- match ignoring c
 GROUP BY p.city, c.region                                    -- one row per city
 ORDER BY differs_pct DESC NULLS FIRST;                       -- worst city first
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/profiling/17_city_vs_region.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/profiling/17_city_vs_region.csv'

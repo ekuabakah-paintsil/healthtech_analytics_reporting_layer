@@ -21,7 +21,6 @@ FROM reporting.agg_revenue_month a                            -- pre-computed by
 JOIN reporting.dim_specialty s USING (specialty_key)          -- turn the key into a name
 ORDER BY 1, 2;                                                -- in date, then name order
 
--- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
 \g (format=csv) results/reporting_questions/r4_revenue_by_specialty_by_month.csv
 -- Confirm on screen where the result went.
 \echo 'Saved results/reporting_questions/r4_revenue_by_specialty_by_month.csv'

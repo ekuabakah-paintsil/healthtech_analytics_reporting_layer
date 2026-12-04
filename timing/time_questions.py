@@ -1,6 +1,6 @@
 # time_questions.py: times every question query the way the course asks (topic 10).
 # For each .sql file in a folder (questions/ unless another is named): restart the database so run 1 is COLD, run the query
-# 1 + WARM_RUNS times with the rows thrown away, and read psql's "Time: ... ms" lines.
+# 1 + WARM_RUNS times with the rows thrown away, and read the "Time: 12.3 ms" lines psql prints.
 # Saves every run, a summary and each query plan in results/timings/.
 # Run from the project folder, with the data loaded:
 #   python timing/time_questions.py                       (times questions/, the clinical schema)
@@ -14,10 +14,10 @@ from pathlib import Path
 
 WARM_RUNS = 5                                  # warm runs per question (plus 1 cold run)
 SAMPLE_ENCOUNTERS = 138688                     # encounters in the unscaled sample = factor 1
-PSQL = ["docker", "compose", "exec", "-T", "db", "psql", "-U", "healthtech", "-d", "healthtech", "-q"]
+PSQL = ["docker", "compose", "exec", "-T", "db", "psql", "-q"]  # user and database come from docker-compose.yml
 FOLDER = sys.argv[1] if len(sys.argv) > 1 else "questions"  # which question files to time
 SCHEMA = sys.argv[2] if len(sys.argv) > 2 else "clinical"   # which schema the as-is questions read
-LABEL = "" if SCHEMA == "clinical" else "_" + SCHEMA          # e.g. q1_..._clinical_indexed
+LABEL = "" if SCHEMA == "clinical" else "_" + SCHEMA          # e.g. q1_specialty_volume_by_month_clinical_indexed
 OUT = Path("results/timings")                  # where the results go
 (OUT / "plans").mkdir(parents=True, exist_ok=True)  # create the folders if they are missing
 
@@ -38,7 +38,8 @@ def add_row(path, header, row):                # append one row to a CSV, header
 encounters = int(run_sql("SELECT count(*) FROM clinical.encounters;").split()[2])  # rows loaded
 factor = round(encounters / SAMPLE_ENCOUNTERS, 1)                                 # as a scale factor
 print(f"Scale factor {factor} ({encounters} encounters)")
-for sql_file in sorted(Path(FOLDER).glob("*.sql")):
+questions = [p for p in sorted(Path(FOLDER).glob("*.sql")) if p.name != "run_all.sql"]  # not the runner
+for sql_file in questions:
     lines = sql_file.read_text().splitlines()
     query = "\n".join(l for l in lines if not l.startswith(("\\", "SET")))  # keep only the SQL
     restart_database()                                                     # so the next run is cold

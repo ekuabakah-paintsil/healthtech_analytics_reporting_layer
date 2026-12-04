@@ -9,8 +9,12 @@ services:
     image: postgres:16.15
     container_name: healthtech-db
     environment:
-      POSTGRES_USER: healthtech
-      POSTGRES_DB: healthtech
+      # Database user and name: from .env, defaulting to healthtech. Set once here.
+      POSTGRES_USER: ${POSTGRES_USER:-healthtech}
+      POSTGRES_DB: ${POSTGRES_DB:-healthtech}
+      # psql inside the container reads these, so no command or script repeats -U and -d.
+      PGUSER: ${POSTGRES_USER:-healthtech}
+      PGDATABASE: ${POSTGRES_DB:-healthtech}
       # Read from .env (never commit .env). Compose refuses to start if it is missing.
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     command: ["postgres", "-c", "shared_buffers=128MB"]
@@ -29,7 +33,7 @@ services:
       - ./schema_diagnosis_results:/work/schema_diagnosis_results
     working_dir: /work
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U healthtech -d healthtech"]
+      test: ["CMD-SHELL", "pg_isready"]
       interval: 5s
       timeout: 5s
       retries: 20

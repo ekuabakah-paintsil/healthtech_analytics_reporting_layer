@@ -1,0 +1,3 @@
+# requirements.txt: none. scale_up.py and timing/time_questions.py use only the Python
+# standard library (csv, math, re, statistics, subprocess, sys, time, pathlib, argparse).
+# Tested with Python 3.13 (pinned in .python-version); any Python 3.9 or newer works.

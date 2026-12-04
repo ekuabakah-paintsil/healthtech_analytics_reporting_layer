@@ -1,7 +1,7 @@
 -- 18_text_casing.sql: the same word written in different cases ("Kofi" / "KOFI")
 -- counts as two different values in a GROUP BY or DISTINCT. Counts each style of
 -- writing in the free-text name and place columns.
--- Output: results/18_text_casing.csv
+-- Output: results/profiling/18_text_casing.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -29,6 +29,6 @@ GROUP BY col                                                                  --
 ORDER BY col;                                                                 -- alphabetical
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/18_text_casing.csv
+\g (format=csv) results/profiling/18_text_casing.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/18_text_casing.csv'
+\echo 'Saved results/profiling/18_text_casing.csv'

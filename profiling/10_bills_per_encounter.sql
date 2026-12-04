@@ -1,6 +1,6 @@
 -- 10_bills_per_encounter.sql: "one encounter does not always mean one bill".
 -- Part A: how many encounters have 0, 1, 2, 3+ bills. Part B: amounts that look wrong.
--- Output: results/10a_bills_per_encounter.csv, results/10b_billing_amounts.csv
+-- Output: results/profiling/10a_bills_per_encounter.csv, results/profiling/10b_billing_amounts.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -16,7 +16,7 @@ FROM (SELECT e.encounter_id, count(b.billing_id) AS n                       -- b
 GROUP BY 1                                                                   -- one row per bucket
 ORDER BY 1;                                                                  -- 0, 1, 2, 3+
 -- Run it again and save the result as a CSV (overwritten each run).
-\g (format=csv) results/10a_bills_per_encounter.csv
+\g (format=csv) results/profiling/10a_bills_per_encounter.csv
 
 -- Part B: amount checks.
 SELECT 'charge missing' AS check_name, count(*) AS rows_failing FROM billing WHERE charge_amount IS NULL  -- bill with no amount
@@ -27,7 +27,7 @@ UNION ALL SELECT 'status paid but nothing paid', count(*)                    -- 
   FROM billing WHERE payment_status = 'paid' AND coalesce(paid_amount, 0) = 0  -- status says paid, amount says nothing
 ORDER BY rows_failing DESC;                                                  -- biggest problem first
 -- Run it again and save the result as a CSV (overwritten each run).
-\g (format=csv) results/10b_billing_amounts.csv
+\g (format=csv) results/profiling/10b_billing_amounts.csv
 
 -- Confirm on screen where the results went.
-\echo 'Saved results/10a_bills_per_encounter.csv and results/10b_billing_amounts.csv'
+\echo 'Saved results/profiling/10a_bills_per_encounter.csv and results/profiling/10b_billing_amounts.csv'

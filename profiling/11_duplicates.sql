@@ -1,6 +1,6 @@
 -- 11_duplicates.sql: "what only looks unique?" Every primary key is unique, but the
 -- same real thing can still appear twice under different IDs.
--- Output: results/11_duplicates.csv
+-- Output: results/profiling/11_duplicates.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -33,6 +33,6 @@ FROM (SELECT count(*) AS n FROM providers WHERE npi IS NOT NULL  -- providers th
       GROUP BY npi HAVING count(*) > 1) g;  -- ...grouped by NPI, kept if shared
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/11_duplicates.csv
+\g (format=csv) results/profiling/11_duplicates.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/11_duplicates.csv'
+\echo 'Saved results/profiling/11_duplicates.csv'

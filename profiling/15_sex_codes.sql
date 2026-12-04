@@ -1,7 +1,7 @@
 -- 15_sex_codes.sql: patients.sex is "free text, coded differently by different
 -- systems". Maps every spelling to one standard code and shows the mapping used,
 -- so the reporting layer can apply the same rule.
--- Output: results/15_sex_codes.csv
+-- Output: results/profiling/15_sex_codes.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -25,6 +25,6 @@ GROUP BY sex                                                      -- one row per
 ORDER BY standard_code, patients DESC;                            -- spellings of one code together
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/15_sex_codes.csv
+\g (format=csv) results/profiling/15_sex_codes.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/15_sex_codes.csv'
+\echo 'Saved results/profiling/15_sex_codes.csv'

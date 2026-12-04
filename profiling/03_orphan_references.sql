@@ -1,6 +1,6 @@
 -- 03_orphan_references.sql: the schema declares no foreign keys, so test every
 -- implied relationship. An orphan is a non-NULL reference that matches no parent row.
--- Output: results/03_orphan_references.csv
+-- Output: results/profiling/03_orphan_references.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -30,6 +30,6 @@ UNION ALL SELECT 'providers.specialty_id -> specialties', count(*)              
 ORDER BY orphan_rows DESC;                                                             -- worst relationship first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/03_orphan_references.csv
+\g (format=csv) results/profiling/03_orphan_references.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/03_orphan_references.csv'
+\echo 'Saved results/profiling/03_orphan_references.csv'

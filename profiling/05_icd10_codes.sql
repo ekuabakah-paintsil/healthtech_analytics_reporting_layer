@@ -1,6 +1,6 @@
 -- 05_icd10_codes.sql: ICD-10 codes are "entered by hand in more than one system".
 -- Part A groups codes by written format. Part B finds one condition written several ways.
--- Output: results/05a_icd10_formats.csv, results/05b_icd10_spellings.csv
+-- Output: results/profiling/05a_icd10_formats.csv, results/profiling/05b_icd10_spellings.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -23,7 +23,7 @@ FROM diagnoses  -- read every diagnoses row
 GROUP BY 1                                                           -- one row per shape
 ORDER BY row_count DESC;                                             -- most common first
 -- Run it again and save the result as a CSV (overwritten each run).
-\g (format=csv) results/05a_icd10_formats.csv
+\g (format=csv) results/profiling/05a_icd10_formats.csv
 
 -- Part B: codes that are the same once case, spaces and dots are removed.
 SELECT upper(replace(trim(icd10_code), '.', '')) AS normalised_code, -- strip the differences
@@ -36,7 +36,7 @@ GROUP BY 1                                                           -- one row 
 HAVING count(DISTINCT icd10_code) > 1 OR count(DISTINCT icd10_description) > 1  -- keep conditions written more than one way
 ORDER BY row_count DESC;                                             -- biggest impact first
 -- Run it again and save the result as a CSV (overwritten each run).
-\g (format=csv) results/05b_icd10_spellings.csv
+\g (format=csv) results/profiling/05b_icd10_spellings.csv
 
 -- Confirm on screen where the results went.
-\echo 'Saved results/05a_icd10_formats.csv and results/05b_icd10_spellings.csv'
+\echo 'Saved results/profiling/05a_icd10_formats.csv and results/profiling/05b_icd10_spellings.csv'

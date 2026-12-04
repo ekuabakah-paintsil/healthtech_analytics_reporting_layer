@@ -1,6 +1,6 @@
 -- 12_diagnoses_per_encounter.sql: each encounter would normally have exactly one
 -- primary diagnosis. Counts encounters by how many primary diagnoses they have.
--- Output: results/12_diagnoses_per_encounter.csv
+-- Output: results/profiling/12_diagnoses_per_encounter.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -23,6 +23,6 @@ GROUP BY 1                                                         -- one row pe
 ORDER BY encounters DESC;                                          -- most common first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/12_diagnoses_per_encounter.csv
+\g (format=csv) results/profiling/12_diagnoses_per_encounter.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/12_diagnoses_per_encounter.csv'
+\echo 'Saved results/profiling/12_diagnoses_per_encounter.csv'

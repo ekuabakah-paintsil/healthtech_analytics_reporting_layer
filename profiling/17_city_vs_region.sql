@@ -1,7 +1,7 @@
 -- 17_city_vs_region.sql: is each patient's city in the region recorded for them?
 -- Compares against the region each city actually lies in. A mismatch shows the two
 -- fields disagree; it cannot say which of the two is wrong.
--- Output: results/17_city_vs_region.csv
+-- Output: results/profiling/17_city_vs_region.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -26,6 +26,6 @@ GROUP BY p.city, c.region                                    -- one row per city
 ORDER BY differs_pct DESC NULLS FIRST;                       -- worst city first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/17_city_vs_region.csv
+\g (format=csv) results/profiling/17_city_vs_region.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/17_city_vs_region.csv'
+\echo 'Saved results/profiling/17_city_vs_region.csv'

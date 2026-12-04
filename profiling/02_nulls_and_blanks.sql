@@ -1,6 +1,6 @@
 -- 02_nulls_and_blanks.sql: for every column of every table, how many values are
 -- NULL and how many are blank text (only spaces). Answers "what is NULL?".
--- Output: results/02_nulls_and_blanks.csv
+-- Output: results/profiling/02_nulls_and_blanks.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -30,6 +30,6 @@ GROUP BY t.table_name, kv.key                                 -- one result row 
 ORDER BY null_pct DESC, t.table_name, kv.key;                 -- emptiest columns first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/02_nulls_and_blanks.csv
+\g (format=csv) results/profiling/02_nulls_and_blanks.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/02_nulls_and_blanks.csv'
+\echo 'Saved results/profiling/02_nulls_and_blanks.csv'

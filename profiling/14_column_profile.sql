@@ -1,7 +1,7 @@
 -- 14_column_profile.sql: one row per column of every table: values, NULLs, distinct, smallest,
 -- largest, shortest, longest and three most common. Names and NPIs show as (hidden): the data
 -- is treated as real, so no person can be identified from this file.
--- Output: results/14_column_profile.csv
+-- Output: results/profiling/14_column_profile.csv
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
 SET search_path TO clinical;  -- tables are found in the clinical schema
@@ -46,5 +46,5 @@ SELECT table_name, column_name, total_rows, nulls, distinct_values, -- counts ar
   CASE WHEN hide THEN '(hidden)' ELSE top_3_values END AS top_3_values  -- ...or the most common
 FROM profile ORDER BY table_name, column_name;                      -- alphabetical
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/14_column_profile.csv
-\echo 'Saved results/14_column_profile.csv'
+\g (format=csv) results/profiling/14_column_profile.csv
+\echo 'Saved results/profiling/14_column_profile.csv'

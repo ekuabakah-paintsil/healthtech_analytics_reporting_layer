@@ -2,7 +2,7 @@
 -- list of each name's conventional sex (Akan day names, common English names).
 -- A mismatch shows the two fields disagree; it cannot say which field is wrong,
 -- and names like Nana and Selorm are used for both sexes.
--- Output: results/16_sex_vs_first_name.csv
+-- Output: results/profiling/16_sex_vs_first_name.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -34,6 +34,6 @@ GROUP BY p.name, n.usual                                           -- one row pe
 ORDER BY usual_sex, first_name;                                    -- male names, then female, etc.
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/16_sex_vs_first_name.csv
+\g (format=csv) results/profiling/16_sex_vs_first_name.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/16_sex_vs_first_name.csv'
+\echo 'Saved results/profiling/16_sex_vs_first_name.csv'

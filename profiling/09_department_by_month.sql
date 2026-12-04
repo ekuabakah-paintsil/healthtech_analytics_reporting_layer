@@ -1,7 +1,7 @@
 -- 09_department_by_month.sql: encounters.department_id was "added in a system upgrade
 -- partway through the extract window". Month by month, how often is it empty? The month
 -- the empties stop is the upgrade date, and the evidence for what history is lost.
--- Output: results/09_department_by_month.csv
+-- Output: results/profiling/09_department_by_month.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -18,6 +18,6 @@ GROUP BY 1                                                                  -- o
 ORDER BY 1;                                                                 -- in date order
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/09_department_by_month.csv
+\g (format=csv) results/profiling/09_department_by_month.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/09_department_by_month.csv'
+\echo 'Saved results/profiling/09_department_by_month.csv'

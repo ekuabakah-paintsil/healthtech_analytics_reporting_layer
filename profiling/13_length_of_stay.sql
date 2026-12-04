@@ -1,7 +1,7 @@
 -- 13_length_of_stay.sql: length of stay by visit type. Outpatient and emergency visits
 -- usually end the same day; inpatient stays usually span nights. Shows how well
 -- visit_type matches the dates, which matters for the readmission definition.
--- Output: results/13_length_of_stay.csv
+-- Output: results/profiling/13_length_of_stay.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -22,6 +22,6 @@ GROUP BY visit_type                                                         -- o
 ORDER BY encounters DESC;                                                   -- most common first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/13_length_of_stay.csv
+\g (format=csv) results/profiling/13_length_of_stay.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/13_length_of_stay.csv'
+\echo 'Saved results/profiling/13_length_of_stay.csv'

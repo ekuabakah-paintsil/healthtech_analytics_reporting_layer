@@ -1,4 +1,4 @@
--- run_all.sql: runs every profiling file in order. Results land in results/.
+-- run_all.sql: runs every profiling file in order. Results land in results/profiling/.
 -- Run on the UNSCALED sample (factor 1): scaled copies are clones and would
 -- make duplicate checks meaningless.
 --   docker compose exec db psql -U healthtech -d healthtech -f profiling/run_all.sql
@@ -31,4 +31,4 @@
 \ir 18_text_casing.sql
 
 -- Done.
-\echo 'All profiling results saved in results/'
+\echo 'All profiling results saved in results/profiling/'

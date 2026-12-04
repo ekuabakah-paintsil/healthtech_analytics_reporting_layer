@@ -55,7 +55,7 @@ These limits are part of the exercise. Any change to them is recorded and defend
    so they are mounted:
 
    ```powershell
-   mkdir results, results\questions, results\reporting_questions, schema_diagnosis_results -Force
+   mkdir results, results\profiling, results\questions, results\reporting_questions, schema_diagnosis_results -Force
    ```
 
 4. Start the server and wait until it reports `healthy`:
@@ -165,7 +165,8 @@ docker compose exec db psql -U healthtech -d healthtech -f improvement/check_ref
 
 ## Running the analysis
 
-Every query writes its result to a CSV, so the results in `results/` and
+Every query writes its result to a CSV, so the results in `results/` (profiling in
+`results/profiling/`, answers in `results/questions/` and `results/reporting_questions/`) and
 `schema_diagnosis_results/` can be read without running anything. To reproduce them on the
 unscaled sample:
 

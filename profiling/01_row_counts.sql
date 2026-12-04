@@ -1,5 +1,5 @@
 -- 01_row_counts.sql: how many rows each clinical table holds.
--- Output: results/01_row_counts.csv
+-- Output: results/profiling/01_row_counts.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -17,6 +17,6 @@ UNION ALL SELECT 'billing',     count(*) FROM billing                        -- 
 ORDER BY row_count DESC;                                                     -- biggest table first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/01_row_counts.csv
+\g (format=csv) results/profiling/01_row_counts.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/01_row_counts.csv'
+\echo 'Saved results/profiling/01_row_counts.csv'

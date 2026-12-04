@@ -1,6 +1,6 @@
 -- 08_date_logic.sql: dates that contradict each other within a record, such as a
 -- discharge before its admission or a bill dated before the visit.
--- Output: results/08_date_logic.csv
+-- Output: results/profiling/08_date_logic.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -28,6 +28,6 @@ UNION ALL SELECT 'bill dated before its encounter', count(*)                    
 ORDER BY rows_failing DESC;                                                        -- biggest problem first
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/08_date_logic.csv
+\g (format=csv) results/profiling/08_date_logic.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/08_date_logic.csv'
+\echo 'Saved results/profiling/08_date_logic.csv'

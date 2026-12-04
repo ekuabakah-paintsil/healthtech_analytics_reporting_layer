@@ -1,6 +1,6 @@
 -- 04_coded_values.sql: every distinct value in the short coded text columns, with
 -- counts. Answers "which values are free text?" Brackets make stray spaces visible.
--- Output: results/04_coded_values.csv
+-- Output: results/profiling/04_coded_values.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -25,6 +25,6 @@ GROUP BY col, val                                             -- one row per dis
 ORDER BY col, lower(trim(val)), row_count DESC;               -- near-identical spellings sit together
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/04_coded_values.csv
+\g (format=csv) results/profiling/04_coded_values.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/04_coded_values.csv'
+\echo 'Saved results/profiling/04_coded_values.csv'

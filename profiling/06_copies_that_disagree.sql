@@ -1,7 +1,7 @@
 -- 06_copies_that_disagree.sql: facts stored in more than one place. Compares each
 -- copy with its source. A disagreement is not automatically an error: the provider's
 -- department is only the CURRENT one, so a past visit elsewhere may be correct.
--- Output: results/06_copies_that_disagree.csv
+-- Output: results/profiling/06_copies_that_disagree.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -32,6 +32,6 @@ LEFT JOIN (SELECT hospital_id, count(DISTINCT hospital_name) AS names   -- names
            FROM departments GROUP BY hospital_id) n USING (hospital_id);  -- ...matched to its hospital's name count
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/06_copies_that_disagree.csv
+\g (format=csv) results/profiling/06_copies_that_disagree.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/06_copies_that_disagree.csv'
+\echo 'Saved results/profiling/06_copies_that_disagree.csv'

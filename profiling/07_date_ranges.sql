@@ -1,6 +1,6 @@
 -- 07_date_ranges.sql: earliest and latest value of every date column. Shows the
 -- extract window and any date far outside it (typos, placeholders, future dates).
--- Output: results/07_date_ranges.csv
+-- Output: results/profiling/07_date_ranges.csv
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
@@ -26,6 +26,6 @@ GROUP BY col                                             -- one row per date col
 ORDER BY col;                                            -- alphabetical
 
 -- The ; above ran the query and printed it. \g runs it again and saves a CSV (overwritten each run).
-\g (format=csv) results/07_date_ranges.csv
+\g (format=csv) results/profiling/07_date_ranges.csv
 -- Confirm on screen where the result went.
-\echo 'Saved results/07_date_ranges.csv'
+\echo 'Saved results/profiling/07_date_ranges.csv'

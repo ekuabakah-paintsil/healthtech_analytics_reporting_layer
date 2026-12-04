@@ -1,6 +1,10 @@
 -- run_all.sql: runs every schema-diagnosis file in order.
 -- Results land in schema_diagnosis_results/
---   docker compose exec db psql -U healthtech -d healthtech -f schema_diagnosis/run_all.sql
+--   docker compose exec db psql -f schema_diagnosis/run_all.sql
+
+-- How each file saves its result: the query ends with ; which runs it and prints it on screen,
+-- then \g (format=csv) <file> runs it once more and writes the same rows to a CSV. The CSV is
+-- overwritten on every run, so it always matches the current query and data.
 
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on

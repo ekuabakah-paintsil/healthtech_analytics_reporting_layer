@@ -33,7 +33,7 @@ Both work well in PostgreSQL today, which can also store documents. A separate p
 
 ## What this costs, and what I could not verify
 
-- **The cost of my recommendation:** fourteen more tables, a nightly refresh, and someone on your team who owns it and checks that it ran.
+- **The cost of my recommendation:** fifteen more tables (fourteen for the reports and a log of every refresh), a nightly refresh, and someone on your team who owns it and checks that it ran.
 - **On the other half of your team's proposal, adding indexes to the clinical database:** I measured it on a copy of the clinical tables. At three times today's volume the four questions still took 1.9 to 8.9 seconds, against 2 milliseconds to 1.3 seconds for the reporting layer, and every index adds work to every write the bedside systems make, which is the risk the DBA is guarding against. The reporting layer gets the speed without touching that system.
 - **Not tested:** I have not built the reports in a document store, so the comparison is reasoned, not measured. I have tested at three times today's volume, not ten.
 - **One risk to keep in mind** if a distributed store is ever proposed for clinical records: such systems can accept an update before every copy has it, so a reader may briefly see the old value. For a shopping cart that is fine; for a medication record it is a conversation with your compliance officer.

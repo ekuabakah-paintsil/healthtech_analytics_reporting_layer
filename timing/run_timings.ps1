@@ -1,9 +1,10 @@
 # run_timings.ps1: times every question at each scale factor, automatically.
-# For each factor: generate the scaled CSVs, reload the clinical schema, load the data,
-# build and fill the reporting layer, then time both sets of questions (clinical = before,
-# reporting = after). Finishes by reloading the unscaled sample and refreshing the layer.
+# For each factor: load the scaled data, build the reporting layer, then time both sets of
+# questions (clinical = before, reporting = after). Whatever happens, it finishes by restoring
+# the unscaled sample and the reporting layer (Restore-Sample, in a finally block).
+# Each factor's duration is appended to results/timings/run_durations.csv.
 #
-# Run from the project folder, with Docker running:
+# Run from the project folder, with Docker running (Windows PowerShell, or pwsh on Linux/macOS):
 #   powershell -ExecutionPolicy Bypass -File timing\run_timings.ps1
 #   powershell -ExecutionPolicy Bypass -File timing\run_timings.ps1 -Factors 4
 
@@ -11,32 +12,27 @@ param(
     [int[]]$Factors = @(4, 12)    # scale factors to time (default and 3x default)
 )
 
-$psql = @("compose", "exec", "-T", "db", "psql", "-U", "healthtech", "-d", "healthtech", "-v", "ON_ERROR_STOP=1")
+. "$PSScriptRoot\common.ps1"      # shared stages: Invoke-Step, Import-ScaledClinical, Build-ReportingLayer, Restore-Sample
 
-# Run one step; stop the whole script if it fails.
-function Step($description, [scriptblock]$command) {
-    Write-Host ""
-    Write-Host "== $description  ($(Get-Date -Format 'HH:mm:ss'))" -ForegroundColor Cyan
-    & $command
-    if ($LASTEXITCODE -ne 0) { throw "Step failed: $description" }
+# Stage: time the as-is questions and the reporting-layer questions.
+function Measure-Questions {
+    Invoke-Step "Time questions on clinical"  { python timing/time_questions.py }
+    Invoke-Step "Time questions on reporting" { python timing/time_questions.py reporting_questions }
 }
 
 $start = Get-Date
-foreach ($f in $Factors) {
-    Step "Generate scaled data, factor $f"  { python scale_up.py --factor $f }
-    Step "Recreate the clinical schema"     { docker @psql -f schema.sql }
-    Step "Load factor $f"                   { docker @psql -f load_scaled.sql }
-    Step "Create the reporting schema"      { docker @psql -f ddl/run_ddl.sql }
-    Step "Fill the reporting layer"         { docker @psql -f load/run_load.sql }
-    Step "Time questions on clinical"       { python timing/time_questions.py }
-    Step "Time questions on reporting"      { python timing/time_questions.py reporting_questions }
+try {
+    foreach ($f in $Factors) {
+        $factorStart = Get-Date
+        Import-ScaledClinical $f
+        Build-ReportingLayer
+        Measure-Questions
+        Save-Duration "run_timings" "factor $f" $factorStart
+    }
 }
-
-Step "Recreate the clinical schema"         { docker @psql -f schema.sql }
-Step "Reload the unscaled sample"           { docker @psql -f load.sql }
-Step "Create the reporting schema"          { docker @psql -f ddl/run_ddl.sql }
-Step "Fill the reporting layer"             { docker @psql -f load/run_load.sql }
-
-$minutes = [math]::Round(((Get-Date) - $start).TotalMinutes, 1)
+finally {
+    Restore-Sample
+    Save-Duration "run_timings" "whole run" $start
+}
 Write-Host ""
-Write-Host "Done in $minutes minutes. Results: results\timings\timing_summary.csv" -ForegroundColor Green
+Write-Host "Done. Results: results\timings\timing_summary.csv" -ForegroundColor Green

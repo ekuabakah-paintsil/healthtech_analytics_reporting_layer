@@ -3,14 +3,15 @@
 Author: Ekua Micah Abakah-Paintsil
 
 A reporting layer for HealthTech Analytics' clinical extract, built beside the clinical
-schema on PostgreSQL 16. The clinical data is never modified. The extract is synthetic.
+schema on PostgreSQL 16. The clinical data is never modified. The extract is synthetic but is
+treated as real patient data: the CSVs are not in this repository (see Setup, step 1).
 
 ## Where to find each deliverable
 
 | Deliverable | Files |
 |---|---|
 | 1. Written diagnosis | `questions/` (the four questions against the clinical schema), `data_findings.md`, `profiling/`, `schema_diagnosis/`, `results/` |
-| 2. Reporting layer | `erd/` (source and design diagrams), `ddl/`, `load/`, `reporting_questions/`, `measurement_report.md`, `timing/` |
+| 2. Reporting layer | `erd/` (source and design diagrams, `.drawio` sources and `.png` images), `ddl/`, `load/`, `reporting_questions/`, `measurement_report.md`, `timing/` |
 | 3. Decision notes | `decisions/ADR-001` to `ADR-006`, `decisions/nosql_memo.md` |
 | 4. Memo to Dr Mensah | `client_memo.md` |
 | Alternative tested | `alternative/indexes_only.sql`, `timing/run_index_test.ps1` (indexes alone, on a copy of the clinical tables) |
@@ -39,7 +40,10 @@ These limits are part of the exercise. Any change to them is recorded and defend
 
 ## Setup
 
-1. Create your environment file and set a password:
+1. Copy the eight clinical CSVs from the lab resources (M04_Resources) into a `data/` folder
+   in the project. They are not published here; `.gitignore` keeps them out.
+
+2. Create your environment file and set a password:
 
    ```bash
    cp .env.example .env        # Windows PowerShell: copy .env.example .env
@@ -47,14 +51,21 @@ These limits are part of the exercise. Any change to them is recorded and defend
 
    Edit `.env` and set `POSTGRES_PASSWORD`. If port 5432 is taken, change `POSTGRES_PORT`.
 
-2. Start the server and wait until it reports `healthy`:
+3. Create the folders the container writes results into. Do this before starting the server,
+   so they are mounted:
+
+   ```powershell
+   mkdir results, results\questions, results\reporting_questions, schema_diagnosis_results -Force
+   ```
+
+4. Start the server and wait until it reports `healthy`:
 
    ```bash
    docker compose up -d
    docker compose ps
    ```
 
-3. Create the clinical schema and load the sample extract:
+5. Create the clinical schema and load the sample extract:
 
    ```bash
    docker compose exec db psql -U healthtech -d healthtech -f schema.sql
@@ -64,13 +75,7 @@ These limits are part of the exercise. Any change to them is recorded and defend
    The project folder is mounted read-only at `/work` inside the container, and commands run
    from there, so relative paths such as `data/patients.csv` resolve inside the container.
 
-4. Create the folders the container writes results into:
-
-   ```powershell
-   mkdir results, results\questions, results\reporting_questions, schema_diagnosis_results -Force
-   ```
-
-5. Confirm the server matches the spec:
+6. Confirm the server matches the spec:
 
    ```bash
    docker compose exec db psql -U healthtech -d healthtech -c "SELECT version();"
@@ -158,6 +163,22 @@ docker compose exec db psql -U healthtech -d healthtech -f improvement/check_ref
 | **How to recover** | Fix the cause and run `load/run_load.sql` again. It is safe to run any number of times: a second run produces the same rows. |
 | **Who** | One named owner on Dr Mensah's team checks the morning status (client memo, recommendation 4). |
 
+## Running the analysis
+
+Every query writes its result to a CSV, so the results in `results/` and
+`schema_diagnosis_results/` can be read without running anything. To reproduce them on the
+unscaled sample:
+
+```powershell
+# Data profiling, all 18 checks
+docker compose exec db psql -U healthtech -d healthtech -f profiling/run_all.sql
+# Schema diagnosis
+docker compose exec db psql -U healthtech -d healthtech -f schema_diagnosis/run_all.sql
+# The four questions, against the clinical schema, then against the reporting layer
+Get-ChildItem questions\*.sql | ForEach-Object { docker compose exec -T db psql -U healthtech -d healthtech -o /dev/null -f "questions/$($_.Name)" }
+Get-ChildItem reporting_questions\*.sql | ForEach-Object { docker compose exec -T db psql -U healthtech -d healthtech -o /dev/null -f "reporting_questions/$($_.Name)" }
+```
+
 ## Timing
 
 `timing/run_timings.ps1` loads factor 4 and factor 12, builds the reporting layer, and times
@@ -167,6 +188,10 @@ both sets of questions (1 cold + 5 warm runs, warm median reported). Results are
 ```powershell
 powershell -ExecutionPolicy Bypass -File timing\run_timings.ps1
 ```
+
+The indexes-only alternative is timed the same way, on a copy of the clinical tables, by
+`timing\run_index_test.ps1`. Each takes from about 15 minutes to over an hour on a laptop, and finishes
+by reloading the unscaled sample and the reporting layer.
 
 ## Useful commands
 

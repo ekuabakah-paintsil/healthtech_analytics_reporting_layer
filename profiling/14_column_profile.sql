@@ -1,7 +1,7 @@
 -- 14_column_profile.sql: one row per column of every table: values, NULLs, distinct, smallest,
 -- largest, shortest, longest and three most common. Names and NPIs show as (hidden): the data
 -- is treated as real, so no person can be identified from this file.
--- Author: Ekua Micah Abakah-Paintsil | Output: results/14_column_profile.csv
+-- Output: results/14_column_profile.csv
 -- Stop at the first error instead of carrying on.
 \set ON_ERROR_STOP on
 SET search_path TO clinical;  -- tables are found in the clinical schema

@@ -17,3 +17,6 @@ Thumbs.db
 
 # Lab-provided clinical data: not published
 data/
+
+# Zip bundles downloaded during the lab
+*.zip

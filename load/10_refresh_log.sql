@@ -1,6 +1,8 @@
 -- 10_refresh_log.sql: last step of the refresh. Compares the reporting layer's totals with
 -- the clinical schema's and records the result. If any total differs, the refresh is
--- stopped and rolled back, so yesterday's correct numbers stay in place.
+-- stopped and rolled back, so yesterday's correct numbers stay in place. A passing refresh
+-- stores its deltas (all zero) in refresh_log; a failing one prints them in the error, since
+-- the rollback also removes its log row.
 
 SET search_path TO reporting, clinical;  -- write to reporting, read from clinical
 
@@ -22,8 +24,11 @@ FROM (SELECT (SELECT count(*) FROM encounters) AS cv,          -- visits, clinic
      ) AS totals;
 
 DO $$                                                          -- refuse to publish a mismatch
-BEGIN
-  IF NOT (SELECT checks_passed FROM refresh_log ORDER BY refresh_id DESC LIMIT 1) THEN  -- this refresh
-    RAISE EXCEPTION 'Reconciliation failed: totals differ from the clinical schema. Refresh rolled back.';
-  END IF;                                                      -- matched: carry on to COMMIT
-END $$;
+DECLARE r refresh_log;                                         -- this refresh's row
+BEGIN                                                          -- start of the check
+  SELECT * INTO r FROM refresh_log ORDER BY refresh_id DESC LIMIT 1;  -- the row just written
+  IF NOT r.checks_passed THEN                                  -- any delta is not zero
+    RAISE EXCEPTION 'Reconciliation failed (visits %, bills %, charged %). Refresh rolled back.',
+      r.visits_delta, r.bills_delta, r.charged_delta;          -- the size of the gap, in the message,
+  END IF;                                                      -- because the rollback removes this row
+END $$;                                                        -- matched: carry on to COMMIT
